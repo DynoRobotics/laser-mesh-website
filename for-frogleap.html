@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trustworthy AI på marken — Underlag för Frogleap · laser-mesh</title>
+  <meta name="description" content="Vinnova-spåret från januari pausades; FMV CMIP-PCP är nästa upphandlingsrunda Heintz nämnde. Underlag för Frogleap-konsortiumsdeltagande i Trustworthy AI för supervised-autonomy." />
+
+  <!-- Typsnitt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN — samma palett som index.html + for-vantor.html (Balans v1.0 light-mode + laser-mesh Nordic specialization) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'swedish-blue': { DEFAULT: '#2c5aa0', 50:'#f0f4fa',100:'#e1e9f5',200:'#c3d3eb',300:'#a5bde1',400:'#87a7d7',500:'#2c5aa0',600:'#234a85',700:'#1a3a6a',800:'#112a4f',900:'#081a34' },
+            'birch-white': { DEFAULT:'#f8f6f0', 50:'#fefefe',100:'#fdfdfc',200:'#fbfaf8',300:'#f9f7f4',400:'#f8f6f0',500:'#f6f4ec',600:'#f4f2e8',700:'#f2f0e4',800:'#f0eee0',900:'#eeecdc' },
+            'birch-wood': { DEFAULT:'#d4b896', 50:'#faf8f4',100:'#f5f1e9',200:'#ebe3d3',300:'#e1d5bd',400:'#d7c7a7',500:'#d4b896',600:'#c9a67b',700:'#be9460',800:'#b38245',900:'#a8702a' },
+            sage: { DEFAULT:'#8faa8b', 50:'#f6f8f6',100:'#edf1ed',200:'#dbe3db',300:'#c9d5c9',400:'#b7c7b7',500:'#8faa8b',600:'#7a9976',700:'#658861',800:'#50774c',900:'#3b6637' },
+            copper: { DEFAULT:'#b87333', 50:'#faf6f1',100:'#f5ede3',200:'#ebdbc7',300:'#e1c9ab',400:'#d7b78f',500:'#b87333',600:'#a6652e',700:'#945729',800:'#824924',900:'#703b1f' },
+            silver: { DEFAULT:'#b8c5d1', 50:'#f8f9fb',100:'#f1f3f7',200:'#e3e7ef',300:'#d5dbe7',400:'#c7cfdf',500:'#b8c5d1',600:'#a6b5c3',700:'#94a5b5',800:'#8295a7',900:'#708599' },
+            ink:'#2A2724','ink-soft':'#4A453F',hardware:'#1C1A18',snow:'#E8EAEB',
+            cream:'#f8f6f0', bronze:'#be9460', 'bronze-dark':'#b38245','sage-dark':'#658861',
+          },
+          fontFamily: {
+            sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+          },
+          letterSpacing: { tightish:'-0.01em', tightheading:'-0.02em' },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-sage/30">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:bg-ink focus:text-cream focus:font-mono focus:text-xs">Hoppa till innehåll</a>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-cream/85 backdrop-blur border-b border-bronze/25">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+      <a href="#top" class="flex items-baseline gap-3 group">
+        <span class="font-sans font-medium text-[15px] tracking-[0.18em] text-ink">DYNO ROBOTICS</span>
+        <span class="hidden sm:inline font-mono text-[11px] text-bronze-dark/80">/ laser-mesh &middot; underlag för Frogleap</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+        <a href="#pivot" class="hover:text-copper">Vinnova→FMV</a>
+        <a href="#trustworthy" class="hover:text-copper">Trustworthy AI</a>
+        <a href="#role" class="hover:text-copper">Roll</a>
+        <a href="#exchange" class="hover:text-copper">Utbyte</a>
+        <a href="#ask" class="hover:text-copper">Förfrågan</a>
+        <a href="index.html" class="hover:text-copper text-copper">Hela FMV-argumentet &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- DISCLAIMER BANNER — explicit non-endorsement statement -->
+    <div class="bg-bronze/10 border-b border-bronze/30">
+      <div class="max-w-6xl mx-auto px-6 lg:px-10 py-3 flex items-start gap-3">
+        <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-copper mt-0.5 shrink-0">Status</span>
+        <p class="text-[13px] text-ink-soft leading-relaxed">
+          Detta är ett samtalsunderlag för fortsättning av Vinnova-tråden från
+          januari 2026. Det representerar <span class="text-ink">inte</span> ett
+          bekräftat partnerskap, ett kommersiellt åtagande, eller Frogleap:s
+          eller LiU:s officiella position. Hänvisningar till TAILOR, WASP, ReaL-lab
+          och Guardian Protocol-substratet syftar på respektive offentliga
+          arbeten + tidigare delade utkast i januari-tråden.
+        </p>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <section id="top" class="relative pt-14 lg:pt-20 pb-20 lg:pb-24">
+      <div class="max-w-6xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div class="lg:col-span-7 lg:pt-6 order-2 lg:order-1">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-6">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper">Underlag för Frogleap</p>
+            <span class="font-mono text-[11px] text-bronze-dark/60">&middot;</span>
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze">2026-05-30 &middot; FMV CMIP-PCP följdupp</p>
+          </div>
+          <h1 class="font-sans font-light text-[2.8rem] sm:text-[3.4rem] lg:text-[3.8rem] leading-[1.02] tracking-tightheading text-ink">
+            Nästa runda — den ni nämnde i&nbsp;januari.
+          </h1>
+          <p class="mt-7 text-[1.15rem] lg:text-[1.25rem] leading-relaxed text-ink-soft max-w-2xl">
+            Vinnova "Industrial Applied AI" pausades hos oss eftersom
+            50&nbsp;%-medfinansieringskravet inte funkade för Dyno-storleken.
+            <span class="text-ink">FMV CMIP-PCP är strukturellt annorlunda</span> —
+            direkt envelop (~4&nbsp;MSEK över Fas 2 + 3), ingen co-fi. Det är
+            den "nästa ansökningsrunda" Fredrik Heintz nämnde 12 januari.
+            Samma Trustworthy-AI-tema, annan upphandlingsmekanism, tightare
+            deadline.
+          </p>
+          <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 font-mono text-[12px] text-ink-soft">
+            <span class="flex items-center gap-2"><span class="inline-block w-1.5 h-1.5 rounded-full bg-sage"></span> Konsortium: Dyno + Vantor (positionering) + Jonatan/MGB AI (autonomi) + <em class="not-italic text-ink">Frogleap (Trustworthy-AI bro)</em></span>
+            <span class="flex items-center gap-2"><span class="inline-block w-1.5 h-1.5 rounded-full bg-sage"></span> FMV svarsbilaga 2026-06-03</span>
+            <span class="flex items-center gap-2"><span class="inline-block w-1.5 h-1.5 rounded-full bg-copper"></span> Ja/Nej i princip till 2026-06-02</span>
+          </div>
+          <div class="mt-10 flex flex-wrap gap-3">
+            <a href="#pivot" class="inline-flex items-center gap-2 px-5 py-3 bg-ink text-cream font-mono text-[12px] uppercase tracking-[0.16em] hover:bg-hardware transition">Läs pivot</a>
+            <a href="#ask" class="inline-flex items-center gap-2 px-5 py-3 border border-bronze/60 text-ink font-mono text-[12px] uppercase tracking-[0.16em] hover:border-copper hover:text-copper transition">Förfrågan &rarr;</a>
+          </div>
+        </div>
+
+        <figure class="lg:col-span-5 order-1 lg:order-2">
+          <div class="border border-bronze/30 bg-snow/50">
+            <img src="assets/images/chassis-platform-v04-solo.png" alt="laser-mesh chassiplattform i en svensk boreal skogsglänta." class="w-full h-auto block" loading="eager" />
+          </div>
+          <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80">
+            laser-mesh chassi v0.4 &middot; FMV-konceptet under svarsbilaga 2026-06-03
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- §1 Vinnova → FMV pivot -->
+    <section id="pivot" class="border-t border-bronze/20 bg-snow/40 py-20 lg:py-24">
+      <div class="max-w-6xl mx-auto px-6 lg:px-10">
+        <div class="max-w-3xl mb-14">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-5">§1 &middot; Pivoten</p>
+          <h2 class="font-sans font-light text-[2rem] lg:text-[2.4rem] leading-tight tracking-tightheading text-ink">
+            Det som stoppade Vinnova-spåret gäller inte FMV CMIP-PCP.
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 mb-14">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-3">Januari-spåret</p>
+            <p class="text-ink-soft leading-relaxed">
+              Vinnova "Industrial Applied AI" deadline 2026-01-13. Konceptutkast
+              gick mellan mig, Mattias, Fredrik Viksten och Fredrik Heintz under
+              november–januari. Möte 2026-01-07 kl 13. Fredrik Heintz konstaterade
+              12 januari: <em>"Jag bedömer att den är ganska långt ifrån en
+              färdig ansökan… vi är fortfarande intresserade och tror det
+              finns mycket att samarbeta kring."</em>
+              Vi pausade. Den faktiska orsaken på Dyno-sidan:
+              Vinnova-utlysningen krävde 50&nbsp;%-konsortiums-medfinansiering
+              på ~4&nbsp;MSEK total — vilket innebar att Dyno själv hade
+              behövt finansiera ~2&nbsp;MSEK i interna timmar. Strukturellt
+              omöjligt för ett konsultbolag av Dyno-storleken.
+            </p>
+          </div>
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sage-dark mb-3">FMV CMIP-PCP-spåret</p>
+            <p class="text-ink-soft leading-relaxed">
+              <strong>FMV CMIP-PCP "Små obemannade markfarkoster" (Diarienr 26FMVU1595)</strong>
+              är en förkommersiell upphandling med direkt envelop ~4&nbsp;MSEK
+              över Fas 2 (8 veckor koncept) + Fas 3 (12 månader prototyp +
+              demonstrationer). <strong>Ingen co-fi-krav.</strong> Anbuds-deadline
+              2026-06-03. Tema-överlapp med Vinnova-spåret är direkt:
+              FMV-utvärderingskriterierna namnger <em>"avancerat stöd för
+              operatörer"</em> som ett av fyra fokusområden, och konceptet
+              levererar supervised-autonomy + första-klass-publicerad-oenighet
+              som den arkitektoniska konkretiseringen av Trustworthy-AI för
+              autonoma marksystem. Detta är den "nästa runda" Heintz nämnde —
+              tightare deadline, men strukturellt möjlig för konsortiet.
+            </p>
+          </div>
+        </div>
+
+        <div class="border-l-2 border-copper/60 pl-5 lg:pl-6 py-2 max-w-3xl mb-14">
+          <p class="text-[15px] lg:text-base text-ink leading-relaxed">
+            <span class="font-medium">Vad detta inte är.</span> Inte en kopia av
+            januari-utkastet. Konceptet är vidareutvecklat under februari–maj
+            (architecture-prototype-triage-substrat, sex hardware-feasibility-DR:er,
+            tre adversariska kritikerpaneler på svarsbilage-utkastet). Det är
+            ett separat konsortium-arbete med samma Trustworthy-AI-tema som
+            januari-utkastet pekade mot. Frogleap-konsortiumsdeltagandet är
+            en specifik tilläggsfråga, inte en omslagning av tidigare arbete.
+          </p>
+        </div>
+
+        <figure class="mt-4">
+          <img src="assets/images/vantor/vantor-s1-system-integration-diagram.png"
+               alt="Systemintegrationsdiagram: satellit (Sentry / Vivid Terrain) ovan, Raptor-utrustad UAV i mellanluft, laser-mesh markflotta nedan. Optiskt mesh tråder genom adversary RF-denial-korridor obehindrat. Operatörstablett i hörnet visar Forge-fusionerad lägesbild."
+               class="w-full h-auto block border border-bronze/30" loading="lazy" />
+          <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80 leading-relaxed">
+            <span class="uppercase tracking-[0.16em]">Systemintegrations-vy &middot; var Trustworthy-AI-skiktet sitter</span><br/>
+            <span class="normal-case tracking-normal">Supervised-autonomy-skiktet sitter på operatörs-tablett-sidan (nedre vänster) + i Forge-fusion-strömmen (övre höger). Disagreement-surface UI är vad operatören ser när cross-sensor / cross-node residuals överskrider brusgolvet. Det är där ReaL-lab / TAILOR-substrat naturligt landar.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- §2 Trustworthy AI substrate -->
+    <section id="trustworthy" class="py-20 lg:py-24">
+      <div class="max-w-6xl mx-auto px-6 lg:px-10">
+        <div class="max-w-3xl mb-12">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-5">§2 &middot; Var ReaL/TAILOR/WASP-substratet landar</p>
+          <h2 class="font-sans font-light text-[2rem] lg:text-[2.25rem] leading-tight tracking-tightheading text-ink">
+            Tre av konceptets sju innovationer är direkt Trustworthy-AI-arkitektur.
+          </h2>
+          <p class="mt-5 text-ink-soft leading-relaxed">
+            Konceptet (laser-mesh) lyfter sju namngivna innovationer i
+            FMV-svarsbilagans §3.5. De två "Primär" (patent-ambitiös) är
+            <em class="not-italic text-ink">Disagreement-surface UI</em> och
+            <em class="not-italic text-ink">Bidirektional modul-chassi-öppenhet</em>.
+            De fem "Sekundär" (operationella discipliner) inkluderar tre som
+            sitter direkt i Trustworthy-AI-vokabulären: <em>Anchor-decay</em>
+            (ärlig konfidens-åldring), <em>Operator-pause-as-signal</em>
+            (tre-klass operatörs-tystnads-tolkning), och
+            <em>Approve-with-review-flag</em> (operatörsgodkännande som
+            tillåter framåtdrift med eftergranskning utan att blockera).
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start mb-14">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-3">Disagreement-surface UI (Primär #3)</p>
+            <p class="text-ink-soft leading-relaxed text-[15px]">
+              Konsensus-algoritmen är <em class="not-italic text-ink">eventual-consistency
+              + confidence-weighted state estimation + first-class published divergence</em> —
+              uttryckligen <em>inte</em> klassisk strong-consistency-konsensus.
+              Systemet vägrar kollapsa till ett enskilt konsensus-värde när
+              residualen överskrider brusgolvet. Operatören ser åldringsfärgad
+              visualisering av cross-sensor / cross-node oenighet med
+              färgade linjer mellan oeniga par + slow-blink-overlay för misstänkt
+              drift-källa.
+            </p>
+            <p class="mt-4 text-bronze-dark text-[14px] leading-relaxed">
+              <strong>ReaL-lab-relevans:</strong> Reasoning under uncertainty +
+              human-in-the-loop disagreement-handling är klassisk ReaL-territorium.
+              Formaliseringen av confidence-weighted + first-class-divergence är
+              algoritm-arbete där akademisk forskningsbas direkt stärker konceptet.
+            </p>
+          </div>
+
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-3">Approve-with-review-flag (Sekundär #5)</p>
+            <p class="text-ink-soft leading-relaxed text-[15px]">
+              Operatörs-svar som tillåter framåt-drift plus efter-granskning utan
+              att blockera beslutet. Den tredje åtgärden bredvid <code class="font-mono text-[0.95em] text-ink">approve</code>
+              och <code class="font-mono text-[0.95em] text-ink">reject</code>;
+              bryter det binära valet som annars tvingar operatörer att antingen
+              gummi-stämpla eller blockera. Review-kön persisterar över handoff-paket;
+              varje review-flag-ad åtgärd kan spåras tillbaka via
+              <code class="font-mono text-[0.95em] text-ink">decision-id</code>-kedjan
+              till underliggande AI-resonemang.
+            </p>
+            <p class="mt-4 text-bronze-dark text-[14px] leading-relaxed">
+              <strong>TAILOR-relevans:</strong> Trustworthy AI Framework
+              namngiver explicit "human oversight" och "accountability" som
+              kärnaxlar. Approve-with-review-flag är den arkitektoniska
+              gestaltningen av EU AI Act Artikel 14 i kontext där per-beslut-godkännande
+              är operationellt omöjligt (millisekund-skala drönar-reaktion).
+              Mission-nivå auktorisering + autonom utförande inom missionen +
+              fullständig audit-trail = exakt TAILOR-mappade egenskaper.
+            </p>
+          </div>
+        </div>
+
+        <figure class="mb-12">
+          <img src="assets/images/lantern-v02-omnidirectional-beacon.png"
+               alt="Lantern v0.2 — fristående dropp-post med omnidirektionell optisk fyrring, deployerad i snö. Logo-fri industri-designat ankare som bär anchor-decay konfidens-åldring."
+               class="w-full h-auto block border border-bronze/30" loading="lazy" />
+          <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80 leading-relaxed">
+            <span class="uppercase tracking-[0.16em]">Lantern &middot; den fysiska primitiven för Trustworthy-AI-arkitekturen</span><br/>
+            <span class="normal-case tracking-normal">Varje Lantern publicerar sin egen position med åldrande konfidens (anchor-decay sekundär #1). När fyra Lanterns mesh-net producerar tre olika position-estimat för samma referensobjekt vägrar systemet kollapsa till en silent-konsensus — disagreement-surface UI (primär #3) gör oenigheten synlig för operatören. Det är hela poängen: ärlig oenighet framför dold konsensus.</span>
+          </figcaption>
+        </figure>
+
+        <div class="border border-bronze/30 bg-snow/50 p-7 lg:p-9">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-sage-dark mb-5">Vad detta bygger på (citat-disciplin)</p>
+          <p class="text-[14px] text-ink-soft leading-relaxed mb-3">
+            Substratet jag delade med Mattias i januari-tråden:
+            <span class="font-mono text-[0.95em] text-ink">guardian-protocol-mattias-final.tex</span>,
+            <span class="font-mono text-[0.95em] text-ink">MATTIAS-GUARDIAN-REFERENCES-DEEP-RESEARCH.md</span>,
+            januari-ansökan-utkastet på <a href="https://publish.obsidian.md/dyno-research/application/APPLICATION-DRAFT-v2" class="text-ink hover:text-copper underline decoration-bronze/60 underline-offset-4">publish.obsidian.md/dyno-research/application/APPLICATION-DRAFT-v2</a>.
+            Den arkitekturella riktningen är konsistent — laser-mesh:s
+            supervised-autonomy-skikt är samma Guardian-Protocol-tema, nu konkretiserat
+            mot en specifik UGV-flotta + FMV-utvärderar-kriterier.
+          </p>
+          <p class="text-[14px] text-bronze-dark leading-relaxed">
+            <strong>Ärligt om mognadsläge:</strong> Guardian Protocol som beskrevs
+            i januari-utkastet är fortfarande ideated-substrat (inte deployad
+            produkt). FMV CMIP-PCP är förkommersiell upphandling — TRL 2–3
+            koncept-mognad är förväntad. Konceptutvecklings-arbetet under
+            Fas 2 (8 veckor sep–nov 2026) är just när Trustworthy-AI-skiktet
+            formaliseras till AP 2.4 disagreement-surface algoritm + AP 2.7
+            operatörs-utvärderings-spec — det är dit ReaL-lab-engagemang naturligt
+            landar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- §3 Konkret roll för Frogleap -->
+    <section id="role" class="border-t border-bronze/20 bg-snow/40 py-20 lg:py-24">
+      <div class="max-w-6xl mx-auto px-6 lg:px-10">
+        <div class="max-w-3xl mb-14">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-5">§3 &middot; Konkret konsortiums-roll</p>
+          <h2 class="font-sans font-light text-[2rem] lg:text-[2.25rem] leading-tight tracking-tightheading text-ink">
+            Frogleap som akademisk-forsknings-bro i konsortiet.
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8 lg:gap-10 mb-14">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-3">Namngivande i FMV svarsbilaga §3.9</p>
+            <p class="text-[15px] text-ink-soft leading-relaxed">
+              Konsortiet namnger Frogleap som akademisk-forsknings-bro-partner
+              med särskild kompetens inom Trustworthy AI för autonoma system
+              (ReaL-lab / LiU AIICS) + EU-nätverks-tillgång (TAILOR-koordinering
+              via Fredrik Heintz). Stänger den enskilt mest load-bearing lakun
+              som de adversariska kritikerpanelerna identifierade — "akademisk
+              partner saknas" (FOI-lens, 2026-05-27 syntes).
+            </p>
+          </div>
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sage-dark mb-3">Fas 2 (sep–nov 2026)</p>
+            <p class="text-[15px] text-ink-soft leading-relaxed">
+              ~1-2 veckors aktivt arbete: <strong>medförfattarskap på AP 2.4</strong>
+              (Disagreement-surface algoritm + MeshDisagreement@v1 payload-specifikation).
+              <strong>Review-bidrag</strong> på AP 2.3 (anchor-decay tidskonstanter +
+              evidens-klasser; Bayesianskt) och AP 2.7 (TRL-deklaration +
+              operatörs-utvärderings-spec). Konsortiets-internt budget-rad
+              ~100&nbsp;kSEK i Fas 2 envelopen, motsv. ~100&nbsp;h på sub-konsult-rate
+              eller ekvivalent annan mekanism.
+            </p>
+          </div>
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-copper mb-3">Fas 3 (dec 2026 – dec 2027)</p>
+            <p class="text-[15px] text-ink-soft leading-relaxed">
+              Demo 2 (jun 2027) operatörs-utvärderings-validering med
+              Försvarsmakten-operatörer. Demo 3 (sep 2027) audit-spår-rekonstruktion
+              + DecisionApprovedWithReviewFlag-flöde. Slutdemo (dec 2027)
+              kombinerad kognitiv-belastning + Trustworthy-AI-spårbarhet-utvärdering.
+              <strong>Publikations-möjlighet</strong> efter Fas 3 empiri:
+              fält-data från subarktisk supervised-autonomy under degraderad
+              GNSS/EW är publikt nytt material.
+            </p>
+          </div>
+        </div>
+
+        <figure class="mb-12">
+          <img src="assets/images/vantor/vantor-s3-raptor-to-mesh-positioning-handoff.png"
+               alt="Raptor-utrustad UAV broadcastar position-fix nedåt via optisk länk till en mark-mesh-nod, som fördelar fix:et över hela markflottan av Relays och Lanterns. Tablett-inset visar att alla 8 noder är synkroniserade till Raptor-koordinatramen utan GPS."
+               class="w-full h-auto block border border-bronze/30" loading="lazy" />
+          <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80 leading-relaxed">
+            <span class="uppercase tracking-[0.16em]">Operativt scenario &middot; var AP 2.4 disagreement-surface-algoritm-arbetet landar</span><br/>
+            <span class="normal-case tracking-normal">När Raptor:s position-fix sprids över mark-meshen kan olika noder få olika confidence-aged position-uppdateringar beroende på länk-state. AP 2.4-arbetet i Fas 2 specificerar exakt hur MeshDisagreement@v1-payload formuleras, hur first-class-published-divergence-konsensusen formaliseras, och hur operatörs-tablett-renderingen mappar till mänsklig kognitiv-belastnings-budget.</span>
+          </figcaption>
+        </figure>
+
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-7">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Vad detta INTE är</p>
+            <ul class="space-y-3 text-ink-soft text-[15px]">
+              <li class="flex gap-3"><span class="font-mono text-[12px] text-bronze-dark mt-1">·</span><span>Inte ett krav på att Heintz personligen signerar något — Frogleap-vehikeln + Heintz-som-Senior-Advisor enligt nuvarande Frogleap-organisation.</span></li>
+              <li class="flex gap-3"><span class="font-mono text-[12px] text-bronze-dark mt-1">·</span><span>Inte Fas 3-finansiering utanför 4&nbsp;MSEK-envelopen — kompletterande Vinnova-ansökan i parallellt spår är öppen senare om så önskas, men inte villkorat för svarsbilaga-deltagandet.</span></li>
+              <li class="flex gap-3"><span class="font-mono text-[12px] text-bronze-dark mt-1">·</span><span>Inte primär leverans-ansvar — Dyno är prime; Frogleap är akademisk-forsknings-bro / co-author / review-bidrag.</span></li>
+              <li class="flex gap-3"><span class="font-mono text-[12px] text-bronze-dark mt-1">·</span><span>Inte Guardian-Protocol-januari-utkastet som det stod då — konceptet är vidareutvecklat; AP 2.4 disagreement-surface är konkretiseringen där januari-utkastets idéer landar i en specifik UGV-arkitektur.</span></li>
+            </ul>
+          </div>
+          <aside class="lg:col-span-5">
+            <div class="border border-bronze/40 bg-cream p-6">
+              <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze-dark mb-4">Konsortiums-sammansättning</p>
+              <ul class="space-y-3 text-[14px] text-ink-soft">
+                <li><strong class="text-ink">Dyno Robotics AB</strong> &mdash; prime, hårdvaru-integration, systemintegration</li>
+                <li><strong class="text-ink">Vantor</strong> &mdash; mjukvaru-substrat (Raptor + Forge + Vivid Terrain); namngiven mjukvaru-partner per Path A intent-shape efter CEO-möte 2026-05-29</li>
+                <li><strong class="text-ink">Jonatan Olofsson (MGB AI AB)</strong> &mdash; ext. under-konsult; Saab Autonomous Functions Specialist + Key Employee 2023 + PhD Engineering Cybernetics; pending konfirmation</li>
+                <li><strong class="text-ink">Frogleap (föreslagen)</strong> &mdash; akademisk-forsknings-bro; ReaL-lab + TAILOR-tillgång; Path A intent-letter ask</li>
+              </ul>
+              <p class="mt-4 font-mono text-[11px] text-bronze-dark leading-relaxed">
+                Linköping-koncentration: Dyno + Vantor + Frogleap/LiU AIICS + Saab Aeronautics + FOI Linköping-campus i samma ekosystem. Tät teknisk integration billig och snabb under Fas 2 + Fas 3.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- §4 Utbyte -->
+    <section id="exchange" class="py-20 lg:py-24">
+      <div class="max-w-6xl mx-auto px-6 lg:px-10">
+        <div class="max-w-3xl mb-12">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-5">§4 &middot; Vad Frogleap får</p>
+          <h2 class="font-sans font-light text-[2rem] lg:text-[2.25rem] leading-tight tracking-tightheading text-ink">
+            En operationell Trustworthy-AI-användningsfall med FMV-pilot-data.
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-10">
+          <article class="border border-bronze/30 bg-cream p-7">
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-2">01 &middot; Forsknings-grade FMV-pilot-tillgång</p>
+            <h3 class="font-sans font-light text-[1.3rem] tracking-tightheading text-ink mb-3">Fält-data från subarktisk supervised-autonomy</h3>
+            <p class="text-[14px] text-ink-soft leading-relaxed">
+              Tre Fas 3-demonstrationer (mar/jun/sep 2027) + slutdemo (dec 2027)
+              i subarktisk miljö med Försvarsmakten-operatörer. Operatörs-kognitiv-belastnings-mätningar,
+              disagreement-resolution-flöden, approve-with-review-flag-användnings-mönster.
+              Publikations-värd empiri som inte finns publikt tillgänglig
+              annorstans i Sverige idag.
+            </p>
+          </article>
+
+          <article class="border border-bronze/40 bg-cream p-7">
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-copper mb-2">02 &middot; TAILOR + WASP synlighet</p>
+            <h3 class="font-sans font-light text-[1.3rem] tracking-tightheading text-ink mb-3">Trustworthy-AI-arkitektur i Försvarsmakten-pilot</h3>
+            <p class="text-[14px] text-ink-soft leading-relaxed">
+              EU AI Act Artikel 14 implementerad i operationell svensk-defens-kontext;
+              naturlig case-study för TAILOR Trustworthy-AI-framework-validering
+              och WASP autonoma-system-spår. Linköpings-baserad svensk-utvecklad
+              substrat ger TAILOR/WASP en konkret Svensk-Försvarsmakten-tillämpning
+              att referera utåt.
+            </p>
+          </article>
+
+          <article class="border border-bronze/30 bg-cream p-7">
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sage-dark mb-2">03 &middot; PCP-format-erfarenhet</p>
+            <h3 class="font-sans font-light text-[1.3rem] tracking-tightheading text-ink mb-3">EU Pre-commercial procurement-track</h3>
+            <p class="text-[14px] text-ink-soft leading-relaxed">
+              FMV CMIP-PCP är en EU PCP-instans. Frogleap-engagemang ger
+              direkt PCP-format-erfarenhet för framtida Vinnova-spår,
+              EU EDF-spår och liknande pre-commercial-procurement-fönster
+              där akademisk-forsknings-bro-rollen är efterfrågad.
+            </p>
+          </article>
+
+          <article class="border border-bronze/30 bg-cream p-7">
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-2">04 &middot; Fortsättnings-fönster</p>
+            <h3 class="font-sans font-light text-[1.3rem] tracking-tightheading text-ink mb-3">Fas 3+ AI/LLM-extension-trajektoria</h3>
+            <p class="text-[14px] text-ink-soft leading-relaxed">
+              Konsortiet har en konkret post-Fas-3-trajektoria som omfattar
+              klassificerings-medvetna LLM-arbetsflöden för autonoma marksystem
+              + secure-AI-datacenter i Skellefteå-Norrland-substrat. Detta är
+              naturligt ReaL-lab + TAILOR-territorium för längre samarbete
+              bortom den initiala FMV-pilot-cykeln. Vinnova-spår-fortsättning
+              och EU EDF-ansökningar kan struktureras parallellt.
+            </p>
+          </article>
+        </div>
+
+        <figure class="mt-14">
+          <img src="assets/images/vantor/flock-v01-multi-drone-forge-integration.png"
+               alt="Painterly Scandinavian-field-illustration av en laser-mesh chassi i en boreal skogsglänta vid kall morgon: öppen multi-cradle Aviary med 2×3 bays och sex små X650-klass quadcopters i lös flock-formering på varierande höjd över granskogen."
+               class="w-full h-auto block border border-bronze/30" loading="lazy" />
+          <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80 leading-relaxed">
+            <span class="uppercase tracking-[0.16em]">Flock v0.1 &middot; AI/LLM-extension-territorium i Fas 3+ trajektoria</span><br/>
+            <span class="normal-case tracking-normal">Multi-drönar Forge-fusion + supervised-autonomy-skikt över N flygkroppar. Per-drönare Raptor Guide aerial-pose, chassi-side Forge-fusion mot Vivid Terrain, operatörs-side disagreement-surface UI över heterogen sensor-data — det är där klassificerings-medveten LLM-arbetsflöde blir det naturliga ReaL-lab + TAILOR Fas-3+ samarbets-fönstret. Konceptbild; inte demonstrerad prestanda.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- §5 Förfrågan -->
+    <section id="ask" class="border-t border-bronze/20 bg-snow/40 py-20 lg:py-24">
+      <div class="max-w-6xl mx-auto px-6 lg:px-10">
+        <div class="max-w-3xl mb-12">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-5">§5 &middot; Förfrågan</p>
+          <h2 class="font-sans font-light text-[2rem] lg:text-[2.25rem] leading-tight tracking-tightheading text-ink">
+            En in-principle Ja/Nej till 2026-06-02.
+          </h2>
+          <p class="mt-5 text-ink-soft leading-relaxed">
+            FMV svarsbilagans deadline är 2026-06-03. För att namnge Frogleap
+            i §3.9 Deltagare behöver vi ett in-principle-ja från Frogleap-vehikeln
+            ideally till måndag 2026-06-02 EOD. Formell kommersiell-avtals-bild
+            (sub-leverantörs-avtal, IP-allokering, etc.) kan finaliseras under
+            Fas 2 koncept-utveckling (sep–nov 2026) före Fas 3 kontrakts-signering
+            2026-12-04.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6 lg:gap-7 mb-14">
+
+          <article class="border border-bronze/40 bg-cream p-7 flex flex-col">
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-copper mb-2">Väg A &middot; rekommenderad</p>
+            <h3 class="font-sans font-light text-[1.4rem] tracking-tightheading text-ink mb-3">Intent-letter / Stödbrev</h3>
+            <p class="text-[14px] text-ink-soft leading-relaxed flex-1">
+              Frogleap signalerar in-principle-villighet att vara namngiven
+              akademisk-forsknings-bro-partner i §3.9 Deltagare. Inget kommersiellt
+              åtagande — formell avtals-bild dokumenteras under Fas 2 om Dyno
+              vinner Fas 2-deltagande v. 27–28. Lågrisk för Frogleap; högt värde
+              för konsortiet (Adv 3 H4 stängs).
+            </p>
+            <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-copper">Deadline: 2026-06-02 EOD</p>
+          </article>
+
+          <article class="border border-bronze/30 bg-cream p-7 flex flex-col">
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-2">Väg B &middot; formell sub-konsult-partner</p>
+            <h3 class="font-sans font-light text-[1.4rem] tracking-tightheading text-ink mb-3">Sub-konsult-avtal Fas 2</h3>
+            <p class="text-[14px] text-ink-soft leading-relaxed flex-1">
+              Frogleap engageras som formell under-konsult för AP 2.4 disagreement-surface
+              + AP 2.7 operatörs-utvärdering under Fas 2 (sep–nov 2026), med
+              budget-rad ~100&nbsp;kSEK från FMV-envelopen. Förutsätter Väg A
+              först, sedan formell sub-konsult-avtals-signering under Fas 2.
+              Naturlig påbyggnad på Väg A.
+            </p>
+            <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-sage-dark">Tidsplan: vid Fas 2 kontrakts-signering 2026-09-11</p>
+          </article>
+
+          <article class="border border-bronze/30 bg-cream p-7 flex flex-col">
+            <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-2">Väg C &middot; strategiskt</p>
+            <h3 class="font-sans font-light text-[1.4rem] tracking-tightheading text-ink mb-3">Fortsatt forsknings-samarbete Fas 3+</h3>
+            <p class="text-[14px] text-ink-soft leading-relaxed flex-1">
+              Vid Fas 3-vinning (kontrakts-signering 2026-12-04): formell
+              akademisk-forsknings-partner-roll genom hela Fas 3 (12 mån) med
+              publikations-rättigheter på fält-data, parallell Vinnova-spår-fortsättning
+              för bredare forsknings-samarbete, möjligt EU EDF-fortsättnings-ansökan
+              post-Fas-3. Långsiktigt strukturellt; beslut tas senare.
+            </p>
+            <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-sage-dark">Tidsplan: Q1 2027 och framåt</p>
+          </article>
+
+        </div>
+
+        <div class="max-w-3xl border-l-2 border-copper/60 pl-5 lg:pl-6 py-3">
+          <p class="text-ink-soft leading-relaxed">
+            <span class="text-ink font-medium">Ärlig ramning.</span> Fyra-dagars-deadline
+            tvingar fram ett Väg A-beslut denna helg eller måndag. Väg B kan struktureras
+            parallellt och tecknas under Fas 2 utan att ändra svarsbilage-inlämningens
+            hållning. Väg C är ett strategiskt fönster som öppnas först vid Fas 3-vinning.
+            Konsortiet föredrar Väg A omedelbart med Väg B-naturlig-påbyggnad, men
+            går vidare med akademisk-partner-platshållare (LiU IDA/ISY/LTU) om
+            Frogleap behöver mer tid på det in-principle-beslutet.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- §6 Nästa steg -->
+    <section class="border-t border-bronze/20 bg-cream py-20 lg:py-24">
+      <div class="max-w-6xl mx-auto px-6 lg:px-10">
+
+        <figure class="mb-14">
+          <img src="assets/images/vantor/vantor-s5-forward-deployment-contested-terrain.png"
+               alt="Forward deployment-moment: två operatörer i civilt ingenjörsfält-attire lastar ur ett chassi från militär utility transport vid en forward operating point. Crates med moduler står på marken. En Relay är redan deployerad, en Scout scannar forward terrain."
+               class="w-full h-auto block border border-bronze/30" loading="lazy" />
+          <figcaption class="mt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-bronze-dark/70">
+            Scenario &middot; målbild för Fas-3-slutdemonstration (dec 2027) &middot; konceptbild, inte fotografi
+          </figcaption>
+        </figure>
+
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14">
+        <div class="lg:col-span-7">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-5">§6 &middot; Nästa steg</p>
+          <h2 class="font-sans font-light text-[1.85rem] lg:text-[2rem] leading-tight tracking-tightheading text-ink">
+            Vad vi kan visa härnäst.
+          </h2>
+          <ul class="mt-7 space-y-4 text-ink-soft">
+            <li class="flex gap-4 items-start">
+              <span class="font-mono text-[11px] text-copper mt-1.5">01</span>
+              <span class="leading-relaxed">Komplett svarsbilage-utkast v0.2.5 (~10&nbsp;000 ord; 8–10 sidor Calibri 12pt; §1–§3.10 komplett med placeholders för operator-beslut). Tillgängligt på begäran innan inlämning för Frogleap-review.</span>
+            </li>
+            <li class="flex gap-4 items-start">
+              <span class="font-mono text-[11px] text-copper mt-1.5">02</span>
+              <span class="leading-relaxed">Tre adversariska kritikerpanel-rapporter (FMV procurement panel + Försvarsmakten technical evaluator + FOI research-program; 2026-05-27) + syntes med 17-item-rankad åtgärds-lista. Adv 3 H4 "academic-partnership gap" är specifikt det Frogleap-tillägget stänger.</span>
+            </li>
+            <li class="flex gap-4 items-start">
+              <span class="font-mono text-[11px] text-copper mt-1.5">03</span>
+              <span class="leading-relaxed">Hela <a href="index.html" class="text-ink hover:text-copper underline decoration-bronze/60 underline-offset-4">FMV-utvärderar-vända argumentet</a> &mdash; samma webbplats som hela laser-mesh-konceptet, avstämd för upphandlingsläsaren.</span>
+            </li>
+            <li class="flex gap-4 items-start">
+              <span class="font-mono text-[11px] text-copper mt-1.5">04</span>
+              <span class="leading-relaxed">Arkitektur-substratet (16 dokument i architecture-prototype-triage): rollkontrakts-discipliner, mesh + QoS-spec, anchor-decay-algoritm, supervised-autonomy-skikt, mission-plan-task-hierarki. Tillgängligt på begäran för teknisk review av ReaL-lab.</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="lg:col-span-5">
+          <div class="border border-bronze/40 bg-snow/60 p-7 lg:p-8">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-4">Fortsätt samtalet</p>
+            <h3 class="font-sans font-light text-[1.3rem] tracking-tightheading text-ink">15-min läsning + Ja/Nej.</h3>
+            <p class="mt-3 text-ink-soft leading-relaxed text-[15px]">
+              Detta underlag är tänkt som en 15-minuters läsning. Svarsbilagan
+              och arkitektur-korpusen är tillgängliga på begäran; en kortare
+              teknisk genomgång (30 min online) kan schemaläggas söndag-måndag
+              om så önskas innan in-principle-beslutet.
+            </p>
+            <a href="mailto:samuel@dynorobotics.se" class="mt-5 inline-flex items-center gap-2 px-5 py-3 bg-ink text-cream font-mono text-[12px] uppercase tracking-[0.16em] hover:bg-hardware transition">samuel@dynorobotics.se</a>
+            <p class="mt-4 font-mono text-[11px] text-bronze-dark leading-relaxed">
+              FMV-upphandlingsreferens: <span class="text-ink">26FMVU1595</span><br/>
+              Svarsbilaga-deadline: 2026-06-03<br/>
+              In-principle-Ja/Nej önskat: 2026-06-02 EOD<br/>
+              Samuel mobil: 070-761 40 24 (om enklare att ringa)
+            </p>
+          </div>
+        </aside>
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-bronze/30 bg-cream">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 py-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 font-mono text-[11px] uppercase tracking-[0.16em] text-bronze-dark">
+      <div>
+        <p class="text-ink font-sans font-medium text-[13px] tracking-[0.18em]">DYNO ROBOTICS</p>
+        <p class="mt-1 normal-case tracking-normal text-[12px]"><a href="https://dynorobotics.se/" class="hover:text-copper">dynorobotics.se</a></p>
+      </div>
+      <div>
+        <p>laser-mesh &middot; underlag för Frogleap</p>
+        <p class="mt-1 normal-case tracking-normal text-[12px]"><a href="index.html" class="hover:text-copper">Hela FMV-argumentet &rarr;</a></p>
+      </div>
+      <div>
+        <p>Oklassad &middot; civilingenjörs-register</p>
+        <p class="mt-1 normal-case tracking-normal text-[12px]">TAILOR, WASP, ReaL-lab &middot; akademisk-forsknings-substrat</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

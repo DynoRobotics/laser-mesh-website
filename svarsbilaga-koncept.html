@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laser-mesh — verklighetsfångst under förnekande (svarsbilaga v0.4.9)</title>
+  <meta name="description" content="Mjukvaru- och systemintegrations-koncept: en utspridd markrobot-mesh som hämtar en koordinat-noggrann, tillitsverifierad lägesbild ur GNSS/komms-nekad subarktisk terräng. Demonstrerad kärna Scout + Sparrow + Lantern; köpt kommersiell värd; byggt på Vantors plattform. Dyno Robotics, FMV CMIP PCP." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          'swedish-blue': { DEFAULT: '#2c5aa0', 500: '#2c5aa0', 700: '#1a3a6a', 900: '#081a34' },
+          sage: { DEFAULT: '#8faa8b', 300: '#c9d5c9' },
+          copper: { DEFAULT: '#b87333' },
+          gold: { DEFAULT: '#c9a96e' },
+          silver: { DEFAULT: '#b8c5d1' },
+          ink: '#2A2724', 'ink-soft': '#4A453F', hardware: '#1C1A18',
+          snow: '#E8EAEB', cream: '#f8f6f0', bronze: '#be9460',
+          'bronze-dark': '#b38245', 'sage-dark': '#658861',
+        },
+        fontFamily: {
+          sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        },
+        letterSpacing: { tightish: '-0.01em', tightheading: '-0.02em' },
+      } },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-sage/30">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:bg-ink focus:text-cream focus:font-mono focus:text-xs">Hoppa till innehåll</a>
+
+<header class="sticky top-0 z-40 bg-cream/85 backdrop-blur border-b border-bronze/25">
+  <div class="max-w-6xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+    <a href="#top" class="flex items-baseline gap-3 group">
+      <span class="font-sans font-medium text-[15px] tracking-[0.18em] text-ink">DYNO ROBOTICS</span>
+      <span class="hidden sm:inline font-mono text-[11px] text-bronze-dark/80">/ laser-mesh &middot; verklighetsfångst under förnekande</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-6 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+      <a href="#problems" class="hover:text-copper">Problem</a>
+      <a href="#core" class="hover:text-copper">Kärna</a>
+      <a href="#host" class="hover:text-copper">Värd</a>
+      <a href="#platform" class="hover:text-copper">Vantor</a>
+      <a href="#architecture" class="hover:text-copper">Arkitektur</a>
+      <a href="#growth" class="hover:text-copper">Tillväxt</a>
+      <a href="#team" class="hover:text-copper">Team</a>
+      <a href="#context" class="hover:text-copper">Kontext</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section id="top" class="relative pt-14 lg:pt-20 pb-20 lg:pb-28">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div class="lg:col-span-6 lg:pt-6 order-2 lg:order-1">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-6">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper">För Försvarsmaktens markenheter</p>
+          <span class="font-mono text-[11px] text-bronze-dark/60">&middot;</span>
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze">FMV CMIP PCP &middot; 26FMVU1595 &middot; 2026-06-03</p>
+        </div>
+        <h1 class="font-sans font-light text-[2.5rem] sm:text-[3rem] lg:text-[3.3rem] leading-[1.05] tracking-tightheading text-ink">
+          En lägesbild operatören <span class="text-copper">vågar fatta beslut på</span> — ur terräng för farlig för människor.
+        </h1>
+        <p class="mt-7 text-[1.075rem] lg:text-lg leading-relaxed text-ink-soft max-w-xl">
+          En utspridd, förbrukningsbar markrobot-mesh som hämtar en
+          <strong class="font-medium text-ink">koordinat-noggrann, tillitsverifierad lägesbild</strong>
+          ur GNSS- och kommunikations-nekad subarktisk terräng — genom att systemet
+          <em class="not-italic">visar</em> sin konfidens (publicerad oenighet + bevisat käll-oberoende)
+          i stället för att hävda den. Dyno levererar mjukvaran och integrationen;
+          hårdvaran köps eller läggs ut. Byggt för att samverka med
+          <a href="#platform" class="font-mono text-[0.95em] text-ink hover:text-copper">Vantors</a>
+          plattform för rumslig intelligens, utökad till marken.
+          <span class="block mt-3 font-mono text-[12px] text-bronze-dark/90">Konsortium: Dyno Robotics AB (primär sökande) + Vantor (namngiven mjukvarupartner; avtal ej signerat, intressekonflikt redovisad).</span>
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 font-mono text-[12px] text-ink-soft">
+          <span class="flex items-center gap-2"><span class="inline-block w-1.5 h-1.5 rounded-full bg-sage"></span> Mjukvaru-/integrations-prim</span>
+          <span class="flex items-center gap-2"><span class="inline-block w-1.5 h-1.5 rounded-full bg-sage"></span> Köpt kommersiell värd (≤500 kg)</span>
+          <span class="flex items-center gap-2"><span class="inline-block w-1.5 h-1.5 rounded-full bg-sage"></span> Subarktisk, GNSS-nekad, icke-beväpnad</span>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="#core" class="inline-flex items-center gap-2 px-5 py-3 bg-ink text-cream font-mono text-[12px] uppercase tracking-[0.16em] hover:bg-hardware transition">Den demonstrerade kärnan</a>
+          <a href="#problems" class="inline-flex items-center gap-2 px-5 py-3 border border-bronze/60 text-ink font-mono text-[12px] uppercase tracking-[0.16em] hover:border-copper hover:text-copper transition">Läs argumentet</a>
+        </div>
+      </div>
+
+      <figure class="lg:col-span-6 order-1 lg:order-2">
+        <div class="border border-bronze/30 bg-snow/50">
+          <img src="assets/images/lasermesh-hero-valley-dusk.png" alt="Snötäckt boreal dal i skymning. En markrobot med sensormast i förgrunden; bakåt löper en tät rad små utplacerade ljusfyrar förbundna i korta hopp med svaga riktade optiska strålar; en liten quad svävar lågt och lyser ner mot en fyr; svagt norrsken. Mattbrons- och stålytor, dokumentär ton — konceptillustration, inte fotografi." class="w-full h-auto block" loading="eager" />
+        </div>
+        <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80 flex flex-wrap gap-x-4 gap-y-1">
+          <span>Laser-mesh i fält · konceptillustration</span>
+          <span>Ljus ser (LIDAR), ljus kopplar (optiskt mesh, korta hopp)</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ARGUMENTET -->
+  <section class="border-t border-bronze/20 bg-snow/40">
+    <div class="max-w-4xl mx-auto px-6 lg:px-10 py-16 lg:py-20">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze mb-5">Argumentet i ett stycke</p>
+      <p class="text-xl lg:text-[1.4rem] leading-relaxed text-ink font-light">
+        Demonstrera den hårdaste claimen — koordinat-noggrann fångst under förnekande —
+        med en liten, leverbar kärna: en mark-<em class="not-italic text-copper">Scout</em> som fångar,
+        en luftankrad <em class="not-italic text-copper">Sparrow</em>-fix som relär ner, och ett glест
+        <em class="not-italic text-copper">Lantern</em>-nodspår som håller referenserna. Allt annat —
+        det täta meshet, autonom placering, den tunga eUTV-bäraren — är namngivna tillväxtvägar.
+      </p>
+      <p class="mt-6 text-base lg:text-lg leading-relaxed text-ink-soft">
+        Arkitekturen är byggd kring <span class="font-mono text-[0.95em] text-ink">rollkontrakt</span>,
+        inte plattformar: en robot beskrivs av vad den uppfattar, accepterar, rapporterar och signalerar
+        — inte av sin hårdvara. Därför kan vilken leverantörs värdplattform som helst fylla en roll.
+        Dyno äger mjukvaru-disciplinen och systemintegrationen; värden köps som hyllvara och noderna
+        läggs ut. Det är så <span class="font-mono text-[0.95em] text-ink">&ldquo;öppen systemarkitektur med definierade gränsytor&rdquo;</span>
+        ser ut för ett mjukvaru-team.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problems" class="py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="max-w-3xl">
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze mb-5">Mänskliga problem vi löser</p>
+        <h2 class="font-sans font-light text-[2rem] lg:text-[2.25rem] leading-tight tracking-tightheading text-ink">
+          Två av FMV:s namngivna brister är lastbärande för konceptet.
+        </h2>
+        <p class="mt-5 text-ink-soft leading-relaxed">
+          FMV:s underlag listar flera begränsningar i dagens UGV-lösningar. Två lyfts fram som
+          de tyngsta testen: <em>framåt mänsklig risk</em> i miljöer där förlust måste accepteras,
+          och <em>operatörens kognitiva belastning</em>. Det är på de två konceptet står eller faller.
+        </p>
+      </div>
+
+      <article class="mt-16 lg:mt-20 grid lg:grid-cols-12 gap-10 lg:gap-14">
+        <header class="lg:col-span-4">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Mänsklig framåt-risk &middot; FMV §Bakgrund</p>
+          <h3 class="font-sans font-light text-[1.6rem] lg:text-[1.75rem] leading-tight tracking-tightheading text-ink">Risk i områden med hög risknivå.</h3>
+        </header>
+        <div class="lg:col-span-8 space-y-7">
+          <div class="grid sm:grid-cols-2 gap-x-10 gap-y-7">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-bronze-dark mb-2">Idag</p>
+              <p class="text-ink-soft leading-relaxed">Patruller skickas in på fot för att se. Förlorad förmåga ersätts en-för-en. Dyr utrustning förs djupt in.</p>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-sage-dark mb-2">Med laser-mesh</p>
+              <p class="text-ink-soft leading-relaxed">Ingen människa in i den nekade zonen för att fånga bilden: Scout går in, Sparrow ger luftfixen, billiga Lantern-noder läggs ut. Förlust sker per billig, namngiven nod — inte per människa, inte per dyr plattform.</p>
+            </div>
+          </div>
+          <div class="border-l-2 border-copper/60 pl-5 py-2">
+            <p class="text-ink-soft leading-relaxed"><span class="font-medium text-ink">Arkitekturell primitiv.</span> Motståndskraften kommer från spridning: det är den utspridda, förbrukningsbara delen som är billig och losbar, inte en enskild dyr enhet.</p>
+          </div>
+        </div>
+      </article>
+
+      <hr class="my-16 lg:my-20 border-bronze/25" />
+
+      <article class="grid lg:grid-cols-12 gap-10 lg:gap-14">
+        <header class="lg:col-span-4">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Kognitiv belastning &middot; FMV §Bakgrund</p>
+          <h3 class="font-sans font-light text-[1.6rem] lg:text-[1.75rem] leading-tight tracking-tightheading text-ink">Belastning på operatören.</h3>
+          <p class="mt-4 font-mono text-[12px] uppercase tracking-[0.16em] text-bronze-dark"><em>&rdquo;Dagens fjärrstyrning innebär ofta en allt för hög kognitiv belastning.&rdquo;</em> &mdash; FMV</p>
+        </header>
+        <div class="lg:col-span-8 space-y-7">
+          <div class="grid sm:grid-cols-2 gap-x-10 gap-y-7">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-bronze-dark mb-2">Idag</p>
+              <p class="text-ink-soft leading-relaxed">Skärmar översvämmas av rå-data. Sensor-oenighet jämkas tyst eller begravs. Man får veta att en länk fallerat först när den redan dött.</p>
+            </div>
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-sage-dark mb-2">Med laser-mesh</p>
+              <p class="text-ink-soft leading-relaxed">Ett tunt, handlingsbart lager (detektioner, position+konfidens) i realtid — inte en rå-dataflod. <span class="font-mono text-[0.92em] text-ink">disagreement-surface</span> visar bara där meshet är oenigt; <span class="font-mono text-[0.92em] text-ink">positionsfärskhet</span> åldrar konfidensen ärligt; inget läses som grönt per default.</p>
+            </div>
+          </div>
+          <div class="border-l-2 border-copper/60 pl-5 py-2">
+            <p class="text-ink-soft leading-relaxed"><span class="font-medium text-ink">Mätbar nytta.</span> Slutdemon mäts mot en definierad baslinje på tre metriker: tid-till-korrekt-beslut, andel korrekt-certifierade lägesbilder, operatörens felfrekvens.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- KOSTNAD · TRL -->
+  <section id="cost-trl" class="border-t border-bronze/20 py-20 lg:py-24">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="max-w-3xl mb-12">
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze mb-5">Enhetspris &middot; underhåll &middot; TRL</p>
+        <h2 class="font-sans font-light text-[2rem] lg:text-[2.25rem] leading-tight tracking-tightheading text-ink">Kostnadseffektivitet är en arkitekturell egenskap. TRL deklareras ärligt.</h2>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-8 lg:gap-10">
+        <article class="border border-bronze/30 bg-cream p-7 lg:p-8">
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-copper mb-3">Kostnadsdiscipliner</p>
+          <h3 class="font-sans font-light text-[1.4rem] tracking-tightheading text-ink mb-4">Enhetspris och underhållskostnad</h3>
+          <ul class="space-y-3 text-[15px] text-ink-soft leading-relaxed">
+            <li class="flex gap-3"><span class="font-mono text-[12px] text-bronze-dark/70 mt-1.5">01</span><span>Per-Lantern volymkurva: ~EUR 4 545 vid 10 enheter &rarr; ~EUR 441 vid 1 000-enh-volym (~10× reduktion). PCP-formatets väg från prototyp till massutplacerbar nod.</span></li>
+            <li class="flex gap-3"><span class="font-mono text-[12px] text-bronze-dark/70 mt-1.5">02</span><span>Leverantörs-utbytbarhet på modulnivå: en leverantörs modul och en annans pratar samma mesh om de uppfyller fyra kontraktsytor. Utvecklingskostnaden amorteras.</span></li>
+            <li class="flex gap-3"><span class="font-mono text-[12px] text-bronze-dark/70 mt-1.5">03</span><span>Köpt kommersiell värd, inte specialbyggd: en EU/ROS 2-nativ värd som Husarion Panther börjar runt ~€17,9k — mobilitet behöver inte vara dyr.</span></li>
+            <li class="flex gap-3"><span class="font-mono text-[12px] text-bronze-dark/70 mt-1.5">04</span><span>Underhåll: commodity-värd med civil service-kedja; fält-utbytbara moduler via reception-contract; batteribyte under 30 s; volym-driven reservdelsekonomi.</span></li>
+            <li class="flex gap-3"><span class="font-mono text-[12px] text-bronze-dark/70 mt-1.5">05</span><span>Modul-först: portabel funktion först, plattformsmonterad sedan, dedikerad mobilitet endast om verifierat nödvändigt.</span></li>
+          </ul>
+        </article>
+        <article class="border border-bronze/30 bg-cream p-7 lg:p-8">
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-copper mb-3">Ärlig mognadsskala</p>
+          <h3 class="font-sans font-light text-[1.4rem] tracking-tightheading text-ink mb-4">TRL-deklaration</h3>
+          <div class="space-y-3 text-[14px] text-ink-soft">
+            <div class="flex justify-between items-baseline border-b border-bronze/15 pb-2"><span>Substrat (ROS 2 + Zenoh)</span><span class="font-mono text-[12px] text-sage-dark">TRL 4&ndash;5</span></div>
+            <div class="flex justify-between items-baseline border-b border-bronze/15 pb-2"><span>Vantor Raptor / Forge / Vivid Terrain</span><span class="font-mono text-[12px] text-sage-dark">TRL 6&ndash;9</span></div>
+            <div class="flex justify-between items-baseline border-b border-bronze/15 pb-2"><span>Konsortiets integration (samlad)</span><span class="font-mono text-[12px] text-copper">TRL 3</span></div>
+            <div class="flex justify-between items-baseline border-b border-bronze/15 pb-2"><span>Lantern-anchor (omnidir. optisk, ~150 m hopp)</span><span class="font-mono text-[12px] text-copper">TRL 3</span></div>
+            <div class="flex justify-between items-baseline border-b border-bronze/15 pb-2"><span>Disagreement-surface + käll-oberoende</span><span class="font-mono text-[12px] text-copper">TRL 2&ndash;3</span></div>
+            <div class="flex justify-between items-baseline pb-1"><span>Subarktisk kalibrering</span><span class="font-mono text-[12px] text-copper">TRL 2 &middot; Fas 3</span></div>
+          </div>
+          <p class="mt-5 text-[13px] text-ink-soft leading-relaxed">
+            Bilderna är konceptrenderingar mot kanoniska kontraktsspecifikationer — inte fotografier av byggd hårdvara. Fas 2 är ett koncept-papper; Fas 3 bygger (via köpt/utlagd hårdvara) och visar. Optisk räckvidd (~150 m, siktlinjeberoende) anges som MEDIUM-konfidens, första empiriska mätning i Demo 1.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMONSTRERAD KÄRNA -->
+  <section id="core" class="border-t border-bronze/20 bg-snow/40 py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="max-w-3xl">
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze mb-5">Demonstrerad kärna</p>
+        <h2 class="font-sans font-light text-[2rem] lg:text-[2.25rem] leading-tight tracking-tightheading text-ink">
+          Positioneringsslingan: fånga, ankra, referera.
+        </h2>
+        <p class="mt-5 text-ink-soft leading-relaxed">
+          Den demonstrerade kärnan är medvetet liten — det är det ett fokuserat mjukvaru-/integrationsteam
+          kan leverera med köpt och utlagd hårdvara. <strong class="text-ink">Scout</strong> fångar markbunden verklighet,
+          <strong class="text-ink">Sparrow</strong> ger den luftankrade fixen, ett glест <strong class="text-ink">Lantern</strong>-nodspår
+          håller referenserna, och den mänskliga <strong class="text-ink">Anchor-Setter</strong>-rollen placerar noderna manuellt.
+          <strong class="text-ink">Mule</strong> bär last som sustainment. Tillsammans bevisar de koordinat-noggrann fångst under förnekande.
+        </p>
+      </div>
+
+      <div class="mt-16 lg:mt-20 space-y-20 lg:space-y-24">
+
+        <!-- Scout -->
+        <article class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <figure class="lg:col-span-7">
+            <div class="border border-bronze/30 bg-cream">
+              <img src="assets/images/scout-v01-sensor-mast.png" alt="Scout: värd-plattform med sensormast som bär kameror för synligt ljus, termisk bild och en cylindrisk 3D-scanning-LIDAR." class="w-full h-auto block" loading="lazy" />
+            </div>
+            <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80">Scout &middot; sensormast-modul på kommersiell värd</figcaption>
+          </figure>
+          <div class="lg:col-span-5">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze mb-3">Kärna 01</p>
+            <h3 class="font-sans font-light text-[1.75rem] tracking-tightheading text-ink">Scout</h3>
+            <p class="mt-3 text-ink-soft leading-relaxed">Går först. Synligt ljus, termik, 3D-LIDAR. Visuell terrängmatchning för GNSS-nekad positionering med Raptor-klass-noggrannhet mot Vantor 3D-terräng. Perceptionsklustret visar residualer, inte bara konsensus.</p>
+            <ul class="mt-5 space-y-2.5 text-[15px] text-ink-soft">
+              <li class="flex gap-3"><span class="inline-block w-1 h-1 mt-1.5 rounded-full bg-sage flex-none"></span><span>Multimodal fusion med per-ström-säkerhet och färskhet, aldrig grönt-som-standard.</span></li>
+              <li class="flex gap-3"><span class="inline-block w-1 h-1 mt-1.5 rounded-full bg-sage flex-none"></span><span>Förmåga: <span class="font-mono text-[0.92em] text-ink">multi-modal-perception@v1</span> &middot; <span class="font-mono text-[0.92em] text-ink">visual-terrain-matching@v1</span></span></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Sparrow -->
+        <article class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div class="lg:col-span-5 lg:order-2">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze mb-3">Kärna 02</p>
+            <h3 class="font-sans font-light text-[1.75rem] tracking-tightheading text-ink">Sparrow</h3>
+            <p class="mt-3 text-ink-soft leading-relaxed">Den luftankrade fixen. En liten quad (X650-klass, ArduPilot) i en motoriserad låda; kör Raptor Guide på nativa kameran: &lt;7&thinsp;m flygposition, &lt;3&thinsp;m markkoordinat, inget GPS-beroende. Fixen relär ner till nodspåret — luften ger position-sanning, marken ger räckvidd.</p>
+            <ul class="mt-5 space-y-2.5 text-[15px] text-ink-soft">
+              <li class="flex gap-3"><span class="inline-block w-1 h-1 mt-1.5 rounded-full bg-sage flex-none"></span><span>Intermittent fix på begäran (uthållighet kall-derated; ej kontinuerlig eskort).</span></li>
+              <li class="flex gap-3"><span class="inline-block w-1 h-1 mt-1.5 rounded-full bg-sage flex-none"></span><span>Förmåga: <span class="font-mono text-[0.92em] text-ink">aerial-launch-recovery@v1</span> &middot; <span class="font-mono text-[0.92em] text-ink">vision-based-gnss-denied-positioning@v1</span></span></li>
+            </ul>
+          </div>
+          <figure class="lg:col-span-7 lg:order-1">
+            <div class="border border-bronze/30 bg-cream">
+              <img src="assets/images/sparrow-chassis-side-v03-drone-in-open-case.png" alt="Sparrow: värd som bär en motoriserad drönare-i-låda, locket öppet, X650-klass-quadcopter synlig i vaggan." class="w-full h-auto block" loading="lazy" />
+            </div>
+            <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80">Sparrow &middot; drönare-i-låda + X650-klass quad</figcaption>
+          </figure>
+        </article>
+
+        <!-- Lantern -->
+        <article class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <figure class="lg:col-span-7">
+            <div class="border border-bronze/30 bg-cream">
+              <img src="assets/images/lantern-v02-omnidirectional-beacon.png" alt="Fristående Lantern-ankare: termosstor cylindrisk kropp på en låg mast, stålfotad basplatta, omnidirektionell fyrring med djupblå glasöppningar." class="w-full h-auto block" loading="lazy" />
+            </div>
+            <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80">Lantern &middot; fristående släppt nod (positionering + optiskt relä)</figcaption>
+          </figure>
+          <div class="lg:col-span-5">
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze mb-3">Kärna 03</p>
+            <h3 class="font-sans font-light text-[1.75rem] tracking-tightheading text-ink">Lantern</h3>
+            <p class="mt-3 text-ink-soft leading-relaxed">Den utlagda noden: positioneringsreferens + optiskt relä-hopp (~150 m, korta hopp). I demon läggs ett glест spår ut manuellt av Anchor-Setter; noderna köps/sub-kontrakteras. Publicerar sin egen positionssäkerhet och åldrar den ärligt.</p>
+            <ul class="mt-5 space-y-2.5 text-[15px] text-ink-soft">
+              <li class="flex gap-3"><span class="inline-block w-1 h-1 mt-1.5 rounded-full bg-sage flex-none"></span><span>360° optisk handskakning; sub-GHz/LoRa + taktisk radio som väderrobust fallback.</span></li>
+              <li class="flex gap-3"><span class="inline-block w-1 h-1 mt-1.5 rounded-full bg-sage flex-none"></span><span>Förmåga: <span class="font-mono text-[0.92em] text-ink">dropped-anchor-positioning@v1</span> &middot; <span class="font-mono text-[0.92em] text-ink">optical-radio-relay@v1</span></span></li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Mule + Anchor-Setter callout -->
+      <div class="mt-20 grid sm:grid-cols-2 gap-6">
+        <aside class="border border-bronze/25 bg-cream/70 p-7">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Kärna 04 &middot; sustainment</p>
+          <h3 class="font-sans font-light text-[1.4rem] tracking-tightheading text-ink">Mule</h3>
+          <p class="mt-3 text-ink-soft leading-relaxed text-[15px]">Lasttransport på samma värd-kontrakt; publicerar <span class="font-mono text-[0.92em] text-ink">body-feel-disagreement-signal@v1</span> (trafficabilitet, ej positionsfix) — varnar innan fastkörning. Bär fram utrustning och bär hem den full-upplösta fångsten.</p>
+        </aside>
+        <aside class="border border-bronze/25 bg-cream/70 p-7">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Mänsklig roll</p>
+          <h3 class="font-sans font-light text-[1.4rem] tracking-tightheading text-ink">Anchor-Setter</h3>
+          <p class="mt-3 text-ink-soft leading-relaxed text-[15px]">Fältoperatören som placerar och bekräftar Lanterns manuellt och är källa för positions-bootstrappen (för-inmätt kontrollpunkt, oberoende av Vivid-datumet). Autonom placering är en namngiven tillväxtväg — inte ett Fas-3-åtagande.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- VÄRD / KÖP-OCH-INTEGRERA -->
+  <section id="host" class="border-t border-bronze/20 py-20 lg:py-24">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="max-w-3xl mb-12">
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze mb-5">Värd-plattform &middot; köp-och-integrera</p>
+        <h2 class="font-sans font-light text-[2rem] lg:text-[2.25rem] leading-tight tracking-tightheading text-ink">Vi bygger inte fordonet. Vi köper en bevisad och integrerar.</h2>
+        <p class="mt-5 text-ink-soft leading-relaxed">
+          Framkomlighet i terräng är dyr ingenjörskonst utanför ett mjukvaru-teams kärna. Modul-först-strategin
+          gör att en kvalificerad, kommersiell EU/NATO-värd (≤500 kg egenvikt) bär mobiliteten, verifierad mot
+          publicerade prestandavärden snarare än hävdad som färdig spec. Slutligt val efter ett instrumenterat
+          vinter-acceptanstest i Fas 2/3. Publika tal nedan daterade 2026-06, volatila.
+        </p>
+      </div>
+      <div class="grid lg:grid-cols-3 gap-6 lg:gap-7">
+        <article class="border border-bronze/30 bg-cream p-7 flex flex-col">
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-sage-dark mb-2">Primär &middot; EU-suverän</p>
+          <h3 class="font-sans font-light text-[1.5rem] tracking-tightheading text-ink">Husarion Panther</h3>
+          <p class="mt-3 text-[15px] text-ink-soft leading-relaxed">Polsk, ROS 2-nativ, ~0,85 m bred, drift ned till −20 °C, ~100 kg last, publikt listpris ~€17,9k. Renast arkitektur-fit för en nyttolast-prim; saknar publik djupsnö-bevisning (snötest i Fas 3).</p>
+        </article>
+        <article class="border border-bronze/30 bg-cream p-7 flex flex-col">
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-copper mb-2">Mobilitets-max</p>
+          <h3 class="font-sans font-light text-[1.5rem] tracking-tightheading text-ink">Clearpath Warthog</h3>
+          <p class="mt-3 text-[15px] text-ink-soft leading-relaxed">Band-option, dokumenterat djupsnö-/subarktisk-prejudikat, 254 mm markfrigång, 12/24/48 V. Bredast (1,38 m) och kanadensiskt (ej EU); drifttemp-spec ej publik. Mobilitets-max om suveränitet/bredd/budget tillåter.</p>
+        </article>
+        <article class="border border-bronze/30 bg-cream p-7 flex flex-col">
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-2">Villkorat alternativ</p>
+          <h3 class="font-sans font-light text-[1.5rem] tracking-tightheading text-ink">MBS ROVO2/3</h3>
+          <p class="mt-3 text-[15px] text-ink-soft leading-relaxed">EU-distribuerad, band, publikt marktryck ~51 kPa, 500 kg last, CAN + ROS 2. Villkorat — saknar CE-märkning på leveransenheten → kräver juridisk/inköps-due-diligence först.</p>
+        </article>
+      </div>
+      <p class="mt-7 font-mono text-[11px] uppercase tracking-[0.16em] text-bronze-dark">AgileX-klass (kinesiskt ursprung) utesluten av sanktions-/leverantörskedje-skäl. Lantern-fabrikation och ev. manipulator-arm sub-kontrakteras.</p>
+    </div>
+  </section>
+
+  <!-- VANTOR-PLATTFORM -->
+  <section id="platform" class="border-t border-bronze/20 bg-snow/40 py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="max-w-3xl">
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-5">Från rymden till marken</p>
+        <h2 class="font-sans font-light text-[2rem] lg:text-[2.25rem] leading-tight tracking-tightheading text-ink">Byggt på Vantors plattform för rumslig intelligens.</h2>
+        <p class="mt-5 text-ink-soft leading-relaxed">
+          Vantor sätter redan varje pixel på sin plats från rymden till luften. Laser-mesh utökar samma
+          koordinatsystem till marken: chassi-pose, Scout-LIDAR, Sparrow-flygrutor och Lantern-ankare
+          förankras i samma Vivid Terrain-grund. Samma rumsliga sanningskälla över hela stacken.
+        </p>
+      </div>
+      <div class="mt-14 grid lg:grid-cols-2 gap-6 lg:gap-7">
+        <article class="border border-bronze/30 bg-cream p-7 lg:p-8 flex flex-col">
+          <h3 class="font-sans font-light text-[1.5rem] tracking-tightheading text-ink">Forge<sup class="text-[0.55em] text-bronze-dark/70 align-super">&trade;</sup> + Raptor<sup class="text-[0.55em] text-bronze-dark/70 align-super">&trade;</sup></h3>
+          <p class="mt-2 font-mono text-[12px] uppercase tracking-[0.16em] text-copper">Sensorfusion &middot; GPS-nekad visuell positionering</p>
+          <p class="mt-4 text-[15px] text-ink-soft leading-relaxed">Raptor Guide ger Sparrows luftfix; Raptor Sync georegistrerar videoströmmen; Raptor Ace extraherar markkoordinater. Forge samregistrerar mesh-vid sensorfusion mot Vivid Terrain på edge-deployment. Kommersiellt moget (TRL 7–9); subarktisk kalibrering är Fas 3-arbete.</p>
+        </article>
+        <article class="border border-bronze/30 bg-cream p-7 lg:p-8 flex flex-col">
+          <h3 class="font-sans font-light text-[1.5rem] tracking-tightheading text-ink">Industriellt försprång &middot; iMUGS2</h3>
+          <p class="mt-2 font-mono text-[12px] uppercase tracking-[0.16em] text-copper">Europeiskt interoperabilitets-landskap</p>
+          <p class="mt-4 text-[15px] text-ink-soft leading-relaxed">GNSS-nekad PNT kombinerad med georegistrerad 3D-fångst är en tunn, till stor del oäskad förmågefil bland de plattforms- och C2-tunga aktörerna i den EU/EDF-finansierade iMUGS2-strukturen. Dyno är redan deltagare i iMUGS2-konsortiet — försprånget är därmed inte hypotetiskt utan en position konsortiet redan har en fot i.</p>
+        </article>
+      </div>
+      <aside class="mt-7 border border-bronze/30 bg-cream/70 p-6 lg:p-7">
+        <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-2">Intressekonflikt &middot; öppet redovisad</p>
+        <p class="text-[14px] text-ink-soft leading-relaxed">Konsortiets vice-VD och delägare är för närvarande verksam vid Vantor (den namngivna mjukvaru-partnern). Det redovisas öppet och ring-fence:as: han undantas från Dynos val och utvärdering av mjukvaru-partner och Vantor-relaterade beslut. Det formella partnerskaps-avtalet dokumenteras före Fas 3-signering.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ARKITEKTUR -->
+  <section id="architecture" class="py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze mb-5">Arkitektur</p>
+        <h2 class="font-sans font-light text-[2rem] lg:text-[2.25rem] leading-tight tracking-tightheading text-ink">Rollen är utbytesenheten. Inte roboten. Rollen.</h2>
+        <p class="mt-5 text-ink-soft leading-relaxed">
+          Varje karaktär är ett <span class="font-mono text-[0.95em] text-ink">rollkontrakt</span>:
+          vad den uppfattar, vilka intentioner den accepterar, vad den publicerar, vad den sänder ut.
+          Plus en synlig livscykel och en förmågesträng på formen <span class="font-mono text-[0.95em] text-ink">kebab-case@v1</span>.
+          En leverantör som implementerar de fyra ytorna <em class="not-italic">blir</em> rollen, oberoende av hårdvaru-leverantör — verifierbart via en conformance-test-svit.
+        </p>
+      </div>
+      <div class="lg:col-span-7 space-y-6">
+        <article class="border border-bronze/30 bg-cream p-6 lg:p-7">
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-copper mb-2">Primär innovation 3</p>
+          <h3 class="font-sans text-[1.15rem] text-ink font-medium">Disagreement-surface — och skyddet mot common-mode-fel</h3>
+          <p class="mt-2 text-[15px] text-ink-soft leading-relaxed">
+            Ytan vägrar kollapsa till ett enskilt konsensus-värde och publicerar oenighet i stället för att dölja den.
+            Den tekniska nyheten: enighet räknas inte som noggrannhet förrän käll-<em class="not-italic">oberoendet är bevisat genom hela beräkningsgrafen</em>
+            — två källor som delar samma datum/transform instämmer med låg residual och kan ge falskt hög konfidens.
+            Som designkrav verifieras oberoende nedåt i grafen och minst en fix knyts till marksanning de övriga inte delar
+            (för-inmätt kontrollpunkt). Formaliseras Fas 2, valideras Fas 3.
+          </p>
+        </article>
+        <article class="border border-bronze/30 bg-cream p-6 lg:p-7">
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-copper mb-2">Primär innovation 7</p>
+          <h3 class="font-sans text-[1.15rem] text-ink font-medium">Bidirektional modul-värd-öppenhet</h3>
+          <p class="mt-2 text-[15px] text-ink-soft leading-relaxed">Leverantörs-utbytbarhet på tre oberoende ytor: modulkontrakt på konsortiets referens, samma kontrakt på tredjeparts kommersiell EU/NATO-värd, och andra-källa i senare cykler. Mobiliteten är kommoditet; nyttolasten och kontrakts-disciplinen är värdet (payload-not-platform).</p>
+        </article>
+        <div class="border border-bronze/30 bg-snow/60 p-6 lg:p-7">
+          <p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-2">Tre transportlager (värdetäthets-stege)</p>
+          <p class="text-[14px] text-ink-soft leading-relaxed"><span class="font-mono text-[0.92em] text-ink">Fiber-/förplacerad ryggrad</span> (hög BW, ingen emission) &middot; <span class="font-mono text-[0.92em] text-ink">optisk kant</span> (~150 m, korta hopp) &middot; <span class="font-mono text-[0.92em] text-ink">LoRa/sub-GHz tunt</span> (mätning, larm). Två-hastighets-data: tunt handlingsbart lager nu, full fångst återförs vid uttåg — flytta slutsatsen, inte arkivet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TILLVÄXTVÄGAR -->
+  <section id="growth" class="border-t border-bronze/20 bg-snow/40 py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="max-w-3xl">
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze mb-5">Namngivna tillväxtvägar &middot; ej Fas-3-åtaganden</p>
+        <h2 class="font-sans font-light text-[2rem] lg:text-[2.25rem] leading-tight tracking-tightheading text-ink">Konceptet skalas på samma rollkontrakt.</h2>
+        <p class="mt-4 text-ink-soft leading-relaxed">Listade med namn och intention. Var och en får sitt eget rollkontrakt när den når demoomfång; arkitekturen är byggd för att växa in i dem utan att bryta befintliga kontrakt. FMV:s &rdquo;graden av autonomi ökar successivt&rdquo; rymmer dessa som framtida steg.</p>
+      </div>
+      <!-- Featured: eUTV-konceptet som tydligaste nästa steg (sektion + bild) -->
+      <div class="mt-10 border-t border-copper/30 pt-12 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <figure class="lg:col-span-7">
+          <div class="border-2 border-copper/40 bg-snow/50">
+            <img src="assets/images/eutv-loadout-painterly.png" alt="Måleri-konceptbild av eUTV:n med full last i en snötäckt boreal glänta: sensorrigg med tilthuvud fram, drönare-i-låda i mitten, bakhängd ankarmagasin-utsättare som sätter en Lantern-ljusfyr i snön bakom, samt en fordonsmonterad Lantern-fyr. Mattbrons, sage-gröna lysdioder, lång fjädringsväg. Konceptillustration, inte fotografi — post-bud-roadmap." class="w-full h-auto block" loading="lazy" />
+          </div>
+          <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80">eUTV med full last &middot; moder/utläggare av det utspridda meshet &middot; konceptillustration (post-bud)</figcaption>
+        </figure>
+        <div class="lg:col-span-5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Nästa steg &middot; den tunga bäraren</p>
+          <h3 class="font-sans font-light text-[1.85rem] lg:text-[2rem] tracking-tightheading text-ink">eUTV som moder/utläggare av meshet.</h3>
+          <p class="mt-4 text-ink-soft leading-relaxed">När kärnan är bevisad är det tydligaste tillväxtsteget en tyngre, snabbare elektrisk bärare som stannar på den <em class="not-italic">säkrare sidan</em> och snabbt lägger ut och underhåller det utspridda meshet — billiga noder och en framskjuten Scout kastas fram, den dyra, signatur-tunga enheten hålls bak. Den samlar flera av tillväxtvägarna i en plattform, på den universella däckskenan:</p>
+          <ul class="mt-5 space-y-2.5 text-[15px] text-ink-soft">
+            <li class="flex gap-3"><span class="inline-block w-1 h-1 mt-2 rounded-full bg-copper flex-none"></span><span>Sensorrigg med motoriserat tilthuvud (fram).</span></li>
+            <li class="flex gap-3"><span class="inline-block w-1 h-1 mt-2 rounded-full bg-copper flex-none"></span><span>Drönare-i-låda — start, återhämtning och batteribyte av Sparrow (mitten).</span></li>
+            <li class="flex gap-3"><span class="inline-block w-1 h-1 mt-2 rounded-full bg-copper flex-none"></span><span>Bakhängt ankarmagasin + <strong class="text-ink">powered placer</strong> som seatar Lanterns i frusen mark — autonom placering.</span></li>
+            <li class="flex gap-3"><span class="inline-block w-1 h-1 mt-2 rounded-full bg-copper flex-none"></span><span><strong class="text-ink">Fiber-ryggrad</strong> (Spool) + fordonsmonterad Lantern — eUTV:n är själv en mesh-nod.</span></li>
+          </ul>
+          <p class="mt-5 font-mono text-[11px] text-bronze-dark leading-relaxed">Över FMV:s 500 kg-tak → uttrycklig <span class="text-ink">post-bud-roadmap</span>, inte Fas-3-åtagande. EVOLVE-stresstestad som <em class="not-italic">deployer</em>, inte penetrator — att samla allt på en dyr enhet förstärker annars enpunkts-sårbarheten meshet finns till för att sprida.</p>
+          <a href="laser-mesh-heavy.html" class="mt-6 inline-flex items-center gap-2 px-5 py-3 bg-ink text-cream font-mono text-[12px] uppercase tracking-[0.16em] hover:bg-hardware transition">Konceptsidan för tung variant &rarr;</a>
+        </div>
+      </div>
+
+      <p class="mt-12 font-mono text-[11px] uppercase tracking-[0.22em] text-bronze">Övriga riktningar på samma rollkontrakt</p>
+      <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="border border-bronze/30 bg-cream/70 p-5"><p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-2">Tätare / autonomt mesh</p><p class="text-[15px] text-ink-soft leading-relaxed">Ett tätare, maskinellt utlagt nod-mesh i skala — från det manuella demo-spåret till en utspridd ljus-infrastruktur.</p></div>
+        <div class="border border-bronze/30 bg-cream/70 p-5"><p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-2">Autonom placering</p><p class="text-[15px] text-ink-soft leading-relaxed">Autonom Lantern-placering via en manipulator-utrustad värd, som tar över Anchor-Setters arbete. Hårdvarutung — utlagd, inte intern.</p></div>
+        <div class="border border-bronze/30 bg-cream/70 p-5"><p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-2">Relay</p><p class="text-[15px] text-ink-soft leading-relaxed">Dedikerad relänod (mast + fyrhuvud) — link-state-as-mission-geometry; håller position medan andra rör sig.</p></div>
+        <div class="border border-bronze/30 bg-cream/70 p-5"><p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-2">Spool &middot; taktisk fiber</p><p class="text-[15px] text-ink-soft leading-relaxed">En modul som lägger ut förterminerad fiber mellan kända ändpunkter — en härdad, ej-emitterande ryggrad. Civil- och militärrelevant.</p></div>
+        <div class="border border-bronze/30 bg-cream/70 p-5"><p class="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-dark mb-2">Skogsbrand / totalförsvar</p><p class="text-[15px] text-ink-soft leading-relaxed">Samma arkitektur i civil krisinsats (MSB): perimeter-observation, lägesbild, fiber till kommandopost. Civil-militär synergi som arkitekturegenskap.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="border-t border-bronze/20 py-20 lg:py-24">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-5">
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze mb-5">Konsortium &middot; leverans-kärna</p>
+        <h2 class="font-sans font-light text-[2rem] lg:text-[2.25rem] leading-tight tracking-tightheading text-ink">Ett fokuserat senior mjukvaru-/integrationsteam.</h2>
+        <p class="mt-5 text-ink-soft leading-relaxed">
+          Dyno levererar mjukvara, kontrakts-/integrations-disciplin och Vantor-positionering. Hårdvara köps
+          (kommersiell värd) eller läggs ut (Lantern-fabrikation, ev. arm-modul) — ingen intern plattforms-tillverkning.
+          Teamet skalas för Fas 3 via riktad rekrytering och sub-leverantörer i takt med att fas-kontrakt och
+          finansiering faller på plats; PCP-formatets faspengar är till för just en sådan stegvis uppbyggnad.
+        </p>
+      </div>
+      <div class="lg:col-span-7">
+        <div class="border border-bronze/30 bg-cream divide-y divide-bronze/15">
+          <div class="flex justify-between items-baseline px-6 py-4"><span class="text-ink">Erik Örjehag <span class="font-mono text-[12px] text-bronze-dark">VD/CEO</span></span><span class="font-mono text-[12px] text-ink-soft">Ledning, anbudsansvarig, FMV-kontakt</span></div>
+          <div class="flex justify-between items-baseline px-6 py-4"><span class="text-ink">Samuel Lindgren <span class="font-mono text-[12px] text-bronze-dark">vice-VD, delägare</span></span><span class="font-mono text-[12px] text-ink-soft">Strategi + Vantor-yta (konflikt ring-fenced)</span></div>
+          <div class="flex justify-between items-baseline px-6 py-4"><span class="text-ink">Chittaranjan Swaminathan</span><span class="font-mono text-[12px] text-ink-soft">Robotik-mjukvara (ROS 2, autopilot)</span></div>
+          <div class="flex justify-between items-baseline px-6 py-4"><span class="text-ink">Nils Hedner</span><span class="font-mono text-[12px] text-ink-soft">Robotik-mjukvara</span></div>
+          <div class="flex justify-between items-baseline px-6 py-4"><span class="text-ink">Daniel Engelson</span><span class="font-mono text-[12px] text-ink-soft">Operatörs-utvärdering / HRI / UI</span></div>
+          <div class="flex justify-between items-baseline px-6 py-4"><span class="text-ink">Sebastian Olsson</span><span class="font-mono text-[12px] text-ink-soft">Mjukvara</span></div>
+        </div>
+        <p class="mt-4 font-mono text-[11px] text-bronze-dark leading-relaxed">Hårdvaru-värd: kommersiell (Panther/Warthog-klass). Sub-leverantörer: Lantern-fabrikation, ev. manipulator-arm. Extern under-konsult: Jonatan Olofsson (MGB AI) för supervised-autonomy (förslag).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTEXT / CTA -->
+  <section id="context" class="border-t border-bronze/20 bg-cream py-20 lg:py-28">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze mb-5">Kontext</p>
+        <h2 class="font-sans font-light text-[2rem] lg:text-[2.25rem] leading-tight tracking-tightheading text-ink">Svensk marknivå för Vantors plattform för rumslig intelligens.</h2>
+        <p class="mt-6 text-ink-soft leading-relaxed">
+          Konceptet bevisar den hårdaste claimen — koordinat-noggrann, tillitsverifierad fångst under förnekande —
+          med en liten leverbar kärna, köpt hårdvara och Vantors mogna substrat, och roadmappar resten ärligt.
+          Fas 2 är ett koncept-papper; Fas 3 bygger och visar med köpt/utlagd hårdvara, med beslutspunkt vid varje steg.
+        </p>
+        <div class="mt-9 grid sm:grid-cols-3 gap-x-6 gap-y-4 font-mono text-[12px] text-ink-soft border-t border-bronze/25 pt-7">
+          <div><p class="text-bronze-dark uppercase tracking-[0.16em] text-[11px] mb-1">Upphandling</p><p>FMV CMIP PCP &middot; 26FMVU1595</p><p>Små obemannade markfarkoster</p></div>
+          <div><p class="text-bronze-dark uppercase tracking-[0.16em] text-[11px] mb-1">Tidsplan</p><p>Svarsbilaga 2026-06-03</p><p>Fas 1-presentation 2026-08</p></div>
+          <div><p class="text-bronze-dark uppercase tracking-[0.16em] text-[11px] mb-1">Insatsmiljö</p><p>Subarktisk boreal terräng</p><p>GNSS-nekad, icke-beväpnad</p></div>
+        </div>
+      </div>
+      <aside class="lg:col-span-5">
+        <div class="border border-bronze/40 bg-snow/60 p-7 lg:p-8">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-4">Kontakt</p>
+          <h3 class="font-sans font-light text-[1.4rem] tracking-tightheading text-ink">För FMV-utvärderare och möjliga med-sökande.</h3>
+          <p class="mt-3 text-ink-soft leading-relaxed text-[15px]">Konceptets arkitektur, rollkontrakt och honesty-discipliner är tillgängliga på begäran. Bid-argumentet i prosa finns på <a href="laser-mesh.html" class="font-mono text-[0.95em] text-ink hover:text-copper">laser-mesh.html</a>; tung-bärar-roadmappen på <a href="laser-mesh-heavy.html" class="font-mono text-[0.95em] text-ink hover:text-copper">laser-mesh-heavy.html</a>.</p>
+          <p class="mt-4 font-mono text-[11px] text-bronze-dark leading-relaxed">Nå konsortiet via FMV-upphandlingskanalen under referensen <span class="text-ink">26FMVU1595</span>.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-bronze/30 bg-cream">
+  <div class="max-w-6xl mx-auto px-6 lg:px-10 py-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 font-mono text-[11px] uppercase tracking-[0.16em] text-bronze-dark">
+    <div>
+      <p class="text-ink font-sans font-medium text-[13px] tracking-[0.18em]">DYNO ROBOTICS</p>
+      <p class="mt-1 normal-case tracking-normal text-[12px]"><a href="https://dynorobotics.se/" class="hover:text-copper">dynorobotics.se</a></p>
+    </div>
+    <div>
+      <p>laser-mesh &middot; svarsbilaga v0.4.9</p>
+      <p class="mt-1">Demonstrerad kärna + namngivna tillväxtvägar</p>
+    </div>
+    <div>
+      <p>Oklassad &middot; civilingenjörsregister</p>
+      <p class="mt-1">Raptor, Forge, Vivid Terrain &middot; varumärken hos Vantor</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

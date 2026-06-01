@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laser-mesh — den tunga bäraren (eUTV-koncept · roadmap)</title>
+  <meta name="description" content="Konceptutforskning: en tyngre, snabbare eUTV-bärare för laser-mesh — en kommoditets-el-fyrhjuling som lägger ut och underhåller det utspridda nodmeshet. Roadmap/efter-bud, inte del av FMV-svarsbilagan. Dyno Robotics." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          'swedish-blue': { DEFAULT: '#2c5aa0', 500: '#2c5aa0', 700: '#1a3a6a', 900: '#081a34' },
+          sage: { DEFAULT: '#8faa8b', 300: '#c9d5c9' },
+          copper: { DEFAULT: '#b87333' },
+          gold: { DEFAULT: '#c9a96e' },
+          silver: { DEFAULT: '#b8c5d1' },
+          ink: '#2A2724', 'ink-soft': '#4A453F', hardware: '#1C1A18',
+          snow: '#E8EAEB', cream: '#f8f6f0', bronze: '#be9460',
+          'bronze-dark': '#b38245', 'sage-dark': '#658861',
+        },
+        fontFamily: {
+          sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        },
+        letterSpacing: { tightish: '-0.01em', tightheading: '-0.02em' },
+      } },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-sage/30">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:bg-ink focus:text-cream focus:font-mono focus:text-xs">Hoppa till innehåll</a>
+
+<!-- HEADER -->
+<header class="sticky top-0 z-40 bg-cream/85 backdrop-blur border-b border-bronze/25">
+  <div class="max-w-6xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+    <a href="#top" class="flex items-baseline gap-3 group">
+      <span class="font-sans font-medium text-[15px] tracking-[0.18em] text-ink">DYNO ROBOTICS</span>
+      <span class="hidden sm:inline font-mono text-[11px] text-bronze-dark/80">/ laser-mesh &middot; den tunga bäraren (koncept)</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+      <a href="#varfor" class="hover:text-copper">Varför tyngre</a>
+      <a href="#kop" class="hover:text-copper">Köp-och-bygg</a>
+      <a href="#moduler" class="hover:text-copper">Moduler</a>
+      <a href="#falt" class="hover:text-copper">I fält</a>
+      <a href="#arlighet" class="hover:text-copper">Ärligt</a>
+      <a href="laser-mesh.html" class="hover:text-copper text-copper">Bud-argumentet &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- STATUS BANNER — concept framing -->
+  <div class="bg-bronze/10 border-b border-bronze/30">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 py-3 flex items-start gap-3">
+      <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-copper mt-0.5 shrink-0">Status</span>
+      <p class="text-[13px] text-ink-soft leading-relaxed">
+        Detta är en <span class="text-ink">konceptutforskning</span> av en tyngre eUTV-bärare —
+        en roadmap-/efter-bud-riktning. Den är <span class="text-ink">inte</span> del av
+        FMV-svarsbilagan (2026-06-03), som lämnas på det lilla, två-personers-bärbara
+        modulchassit. Bilderna är <span class="text-ink">konceptillustrationer</span> (måleri),
+        avsiktligt inte fotografier av färdig hårdvara.
+      </p>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="top" class="relative pt-14 lg:pt-20 pb-16 lg:pb-24">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-6 lg:pt-6 order-2 lg:order-1">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-6">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper">Konceptriktning &middot; tung variant</p>
+          <span class="font-mono text-[11px] text-bronze-dark/60">&middot;</span>
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze">roadmap, efter budet</p>
+        </div>
+        <h1 class="font-sans font-light text-[2.5rem] sm:text-[3rem] lg:text-[3.3rem] leading-[1.06] tracking-tightheading text-ink">
+          En <span class="text-copper">tyngre bärare</span> som <span class="text-swedish-blue">lägger ut och underhåller</span> meshet.
+        </h1>
+        <p class="mt-7 text-[1.075rem] lg:text-lg leading-relaxed text-ink-soft max-w-xl">
+          Samma laser-mesh-idé, en annan plattform: en <strong class="font-medium text-ink">kommoditets-el-fyrhjuling</strong>
+          (eUTV) med fart, dämpning och bärförmåga, som offloadas från släp vid en säker punkt och
+          kör fram autonomt — och <strong class="font-medium text-ink">lägger ut det utspridda nodmeshet</strong>
+          via en bakhängd ankarmagasin-utsättare, bär ett 3D-rigg och en egen drönare.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 font-mono text-[12px] text-ink-soft">
+          <span class="flex items-center gap-2"><span class="inline-block w-1.5 h-1.5 rounded-full bg-sage"></span> El, låg signatur</span>
+          <span class="flex items-center gap-2"><span class="inline-block w-1.5 h-1.5 rounded-full bg-sage"></span> Köp-och-bygg, inte specialbyggt</span>
+          <span class="flex items-center gap-2"><span class="inline-block w-1.5 h-1.5 rounded-full bg-sage"></span> Universal-skena för alla moduler</span>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="#varfor" class="inline-flex items-center gap-2 px-5 py-3 bg-ink text-cream font-mono text-[12px] uppercase tracking-[0.16em] hover:bg-hardware transition">Varför en tyngre variant</a>
+          <a href="laser-mesh.html" class="inline-flex items-center gap-2 px-5 py-3 border border-bronze/60 text-ink font-mono text-[12px] uppercase tracking-[0.16em] hover:border-copper hover:text-copper transition">Det lilla chassit (budet) &rarr;</a>
+        </div>
+      </div>
+      <figure class="lg:col-span-6 order-1 lg:order-2">
+        <div class="border border-bronze/30 bg-snow/50">
+          <!-- IMG: eutv-loadout-composite-painterly -->
+          <img src="assets/images/eutv-loadout-painterly.png"
+               alt="Måleri-konceptbild av en eUTV (kommoditets-el-fyrhjuling) i en snötäckt boreal glänta: sensorrigg fram, drönare-i-låda i mitten, bakhängd ankarmagasin-utsättare som sätter en ljusfyr i snön bakom, samt en fordonsmonterad Lantern-fyr. Mattbrons, sage-gröna lysdioder, lång fjädringsväg. Konceptillustration, inte fotografi."
+               class="w-full h-auto block" loading="eager" />
+        </div>
+        <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80">
+          eUTV med full last — moder/utläggare för det utspridda meshet. Konceptbild.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- VARFÖR TYNGRE -->
+  <section id="varfor" class="py-16 lg:py-20 border-t border-bronze/20">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Varför en tyngre variant</p>
+      <h2 class="font-light text-[2rem] lg:text-[2.4rem] leading-tight tracking-tightheading max-w-3xl">Fart, dämpning och en utsättare som löser den svåraste delen.</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-6 text-ink-soft leading-relaxed">
+        <p><strong class="text-ink">Täcker avstånd i tid.</strong> Norrbottens avstånd och korta vinterdagsljus straffar en långsam robot. Fart + dämpning hämtar färska positionsfixar innan konfidensen åldras, och ger renare 3D-svep i rörelse.</p>
+        <p><strong class="text-ink">Magasin + utsättare.</strong> En bakhängd ankarmagasin-utsättare sätter kanoniska Lanterns i frusen mark medan fordonet kryper framåt — det pensionerar den dyra, EVOLVE-prövade Hand-baserade placeringen och frosthävnings-problemet.</p>
+        <p><strong class="text-ink">Minskar risk framåt.</strong> Offloadas från släp vid en säker punkt och kör fram <em>autonomt</em> — människan åker aldrig in. Det är en renare "färre människor framåt"-berättelse än att handbära kit in i den nekade zonen.</p>
+      </div>
+      <div class="mt-10 border-l-2 border-copper/60 pl-5 lg:pl-6 py-2 max-w-3xl">
+        <p class="text-[15px] lg:text-base text-ink leading-relaxed">
+          <span class="font-medium">Den ärliga formen (från en EVOLVE-stresstest):</span>
+          att lägga allt på ett dyrt fordon <em>förstärker</em> den enpunkts-sårbarhet som det
+          utspridda meshet finns till för att sprida. Därför är den bästa rollen en
+          <strong class="text-ink">moder/utläggare</strong> som snabbt lägger ut och underhåller
+          de billiga, utspridda noderna — inte en allt-i-ett som själv tränger djupast in.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KÖP-OCH-BYGG -->
+  <section id="kop" class="py-16 lg:py-20 bg-snow/40 border-t border-bronze/20">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Köp-och-bygg, inte specialbyggt</p>
+      <h2 class="font-light text-[2rem] lg:text-[2.4rem] leading-tight tracking-tightheading max-w-3xl">En kommoditetsplattform + Dynos nyttolast — inte ett eget fordon.</h2>
+      <div class="mt-8 grid md:grid-cols-2 gap-x-10 gap-y-6 text-ink-soft leading-relaxed max-w-4xl">
+        <p>Dynos lane är <strong class="text-ink">positionering under förnekande + georegistrerad verklighetsfångst som nyttolast</strong> på kommoditetshårdvara — inte att bygga en plattform. En köpt el-UTV som vi integrerar på håller oss på rätt sida av den linjen (och undviker att konkurrera med konsortie-plattformsleverantörerna).</p>
+        <p>Kandidatklasser (verifieras): el-UTV:er (Polaris Ranger XP Kinetic-klass), autonomi-färdiga UGV-baser (Clearpath Warthog-klass), och EU-nära/svensktillverkade alternativ. <strong class="text-ink">Svensktillverkning</strong> är en reell fördel i europeisk försvarsupphandling som de utländska plattformarna saknar.</p>
+      </div>
+      <p class="mt-6 font-mono text-[12px] text-bronze-dark/90 max-w-3xl leading-relaxed">Öppna frågor att stänga före köp: drive-by-wire för den specifika trimnivån, ett riktigt missions-effektuttag (utöver tillbehörs-12V), och −25 °C-validering. Ankar-utsättaren saknar kommersiellt prejudikat och förblir ett eget mekaniskt delsystem.</p>
+    </div>
+  </section>
+
+  <!-- MODULER -->
+  <section id="moduler" class="py-16 lg:py-20 border-t border-bronze/20">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Moduler på samma skena</p>
+      <h2 class="font-light text-[2rem] lg:text-[2.4rem] leading-tight tracking-tightheading max-w-3xl">Allt klamras på det universella däckskenan — inga specialfästen.</h2>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <article class="border border-bronze/25 bg-cream">
+          <!-- IMG: chassis-platform-painterly (eUTV base) -->
+          <img src="assets/images/eutv-platform-painterly.png" alt="eUTV-bärplattform (rent däck) — måleri-koncept." class="w-full h-auto block" loading="lazy" />
+          <div class="p-4"><h3 class="font-medium text-ink">Plattform <span class="font-mono text-[11px] text-copper">bärare</span></h3><p class="mt-1 text-[0.9rem] text-ink-soft">Kommoditets-el-fyrhjuling, autonom, lång fjädringsväg, rent däck med universal-skena.</p></div>
+        </article>
+
+        <article class="border border-bronze/25 bg-cream">
+          <!-- IMG: eutv-module-sensor-rig-painterly -->
+          <img src="assets/images/eutv-sensor-rig-painterly.png" alt="Sensorrigg — teleskopmast med tiltbart sensorhuvud." class="w-full h-auto block" loading="lazy" />
+          <div class="p-4"><h3 class="font-medium text-ink">Sensorrigg <span class="font-mono text-[11px] text-swedish-blue">fram</span></h3><p class="mt-1 text-[0.9rem] text-ink-soft">Teleskopmast + motoriserat tilthuvud: 3D-LIDAR + kameror + termik, samlade.</p></div>
+        </article>
+
+        <article class="border border-bronze/25 bg-cream">
+          <!-- IMG: eutv-module-drone-box-painterly -->
+          <img src="assets/images/eutv-drone-box-painterly.png" alt="Drönare-i-låda — enkelt bakgångjärnslock, start och landning." class="w-full h-auto block" loading="lazy" />
+          <div class="p-4"><h3 class="font-medium text-ink">Drönare-i-låda <span class="font-mono text-[11px] text-bronze-dark">mitten</span></h3><p class="mt-1 text-[0.9rem] text-ink-soft">Motoriserad docka, ett enda bakgångjärnslock öppet — start och återhämtning av X650-quad.</p></div>
+        </article>
+
+        <article class="border border-bronze/25 bg-cream">
+          <!-- IMG: eutv-module-anchor-dispenser-painterly -->
+          <img src="assets/images/eutv-anchor-dispenser-painterly.png" alt="Bakhängd ankarmagasin-utsättare som sätter en Lantern i snön." class="w-full h-auto block" loading="lazy" />
+          <div class="p-4"><h3 class="font-medium text-ink">Ankar-utsättare <span class="font-mono text-[11px] text-swedish-blue">bak · moat</span></h3><p class="mt-1 text-[0.9rem] text-ink-soft">Bakhängt magasin av kanoniska Lanterns + markplaceringshuvud. Den nya, distinkta delen.</p></div>
+        </article>
+
+        <article class="border border-bronze/25 bg-cream">
+          <!-- IMG: lantern v0.2 (reuse) or painterly lantern -->
+          <img src="assets/images/lantern-v02-omnidirectional-beacon.png" alt="Lantern — kanonisk omnidirektionell optisk fyr." class="w-full h-auto block" loading="lazy" />
+          <div class="p-4"><h3 class="font-medium text-ink">Lantern</h3><p class="mt-1 text-[0.9rem] text-ink-soft">Den utlagda noden: positioneringsreferens + optiskt relä. Även fordonsmonterad — eUTV:n är själv en mesh-nod.</p></div>
+        </article>
+
+        <article class="border border-bronze/25 bg-cream flex items-center">
+          <div class="p-5">
+            <h3 class="font-medium text-ink">Universal-skena</h3>
+            <p class="mt-1 text-[0.9rem] text-ink-soft">Varje modul klamras på samma däckskena (synliga bultar + ström/data) — öppen arkitektur, byt modul, inte fordon. Inga specialbyggda fästpunkter.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- I FÄLT -->
+  <section id="falt" class="py-16 lg:py-20 bg-snow/40 border-t border-bronze/20">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">I fält</p>
+      <h2 class="font-light text-[2rem] lg:text-[2.4rem] leading-tight tracking-tightheading max-w-3xl">Lägg ut ljuset, fånga bilden, håll länken.</h2>
+
+      <div class="mt-10 grid lg:grid-cols-2 gap-8">
+        <figure>
+          <div class="border border-bronze/30 bg-cream">
+            <!-- IMG: lasermesh-eutv-hero -->
+            <img src="assets/images/lasermesh-eutv-hero.png" alt="eUTV i en snötäckt boreal dal i skymning, lägger ut ett tätt spår av ljus-länkade Lantern-noder (korta optiska hopp); egen drönare svävar lågt över en nod; svagt norrsken. Konceptmåleri." class="w-full h-auto block" loading="lazy" />
+          </div>
+          <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80">eUTV lägger ut ljus-meshet i skymning.</figcaption>
+        </figure>
+        <figure>
+          <div class="border border-bronze/30 bg-cream">
+            <!-- IMG: lasermesh-eutv-node-trail -->
+            <img src="assets/images/lasermesh-eutv-node-trail.png" alt="eUTV:ns bakhängda utsättare sätter en Lantern i snön; bakom den ett tätt, jämnt spår av noder mot trädgränsen (korta optiska hopp), var och en länkad med en svag riktad optisk stråle. Konceptmåleri." class="w-full h-auto block" loading="lazy" />
+          </div>
+          <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80">Nodspår — positioneringsreferens + relä, lagt bakifrån.</figcaption>
+        </figure>
+      </div>
+
+      <div class="mt-8 grid lg:grid-cols-2 gap-10 items-center">
+        <figure>
+          <div class="border border-bronze/30 bg-cream">
+            <!-- IMG: lasermesh-eutv-drone-fix -->
+            <img src="assets/images/lasermesh-eutv-drone-fix.png" alt="eUTV:ns drönare-i-låda öppen (enkelt bakgångjärnslock); X650-quad har lyft några meter och avbildar nedåt för en absolut positionsfix, relär ner till närmaste Lantern. Skymning, snö, svagt norrsken. Konceptmåleri." class="w-full h-auto block" loading="lazy" />
+          </div>
+          <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80">Luftfix på begäran — kort, avsiktlig, relät ner till nodspåret.</figcaption>
+        </figure>
+        <div class="space-y-4 text-ink-soft leading-relaxed">
+          <p>Rollen är <strong class="text-ink">moder/utläggare</strong>: eUTV:n lägger snabbt ut de billiga, utspridda Lantern-noderna och håller dem försörjda, snarare än att själv vara den enhet som tränger djupast in.</p>
+          <p>Det utspridda meshet bär motståndskraften (sprider risken); eUTV:n bidrar med fart, dämpning, magasin/utsättare och bärförmåga — och är själv en mesh-nod via sin fordonsmonterade Lantern.</p>
+          <p>Optiska hopp är <strong class="text-ink">korta</strong> (~150 m, siktlinjeberoende), så det optiska meshet är tätt och korträckvidds — en utbytbar kant, inte en lång ryggrad. Räckvidd och uthållighet kommer från <strong class="text-ink">tre lager</strong>: en fiber-/förplacerad ryggrad till platser vi bestämt att vi måste nå, det optiska kant-meshet, och ett tunt sub-GHz-lager (LoRa) för mätning, lägeskonfidens, larm och kommando. Full fångst återförs på ryggraden eller vid uttåg; ombordbearbetning sänder bara det <strong class="text-ink">högvärda och lilla</strong> — fixar, förändringar, larm — inte rådatat.</p>
+          <p class="text-[0.95rem] text-bronze-dark border-l-2 border-copper/40 pl-4">Ryggraden är härdad och övervakad (ett fiberbrott lokaliseras och blir i sig en sensor på närvaro); kanten är billig och återutläggbar. När ljuset stryps av dimma eller blötsnö tar RF-reserv och nodmätning vid — samma ärliga degraderingsdisciplin som i bud-arkitekturen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÄRLIGT -->
+  <section id="arlighet" class="py-16 lg:py-20 border-t border-bronze/20">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Ärligt om konceptet</p>
+      <h2 class="font-light text-[2rem] lg:text-[2.4rem] leading-tight tracking-tightheading max-w-3xl">Vad det vinner, vad det kostar, och var det inte hör hemma än.</h2>
+      <div class="mt-8 grid md:grid-cols-2 gap-x-10 gap-y-6 text-ink-soft leading-relaxed">
+        <p><strong class="text-ink">Inte i budet.</strong> Budet (2026-06-03) lämnas på det lilla, två-personers-bärbara modulchassit. Den tunga eUTV-varianten är en roadmap-riktning efter budet — den här sidan är konceptutforskning.</p>
+        <p><strong class="text-ink">Koncentration har ett pris.</strong> En dyr bärare som samlar allt förstärker enpunkts-sårbarheten. Därför moder/utläggare-rollen, inte allt-i-ett-penetratorn.</p>
+        <p><strong class="text-ink">Köp, bygg inte.</strong> Kommoditets-el-UTV + Dynos nyttolast håller oss i integratörs-/nyttolast-lanen — inte i plattforms-/prim-lanen.</p>
+        <p><strong class="text-ink">Öppna ingenjörsfrågor.</strong> Drive-by-wire-trim, missions-effektarkitektur och −25 °C-prestanda måste verifieras; ankar-utsättaren är ett eget, prejudikatlöst delsystem.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-bronze/25 py-8">
+  <div class="max-w-6xl mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-bronze-dark/70">
+    <span>© Dyno Robotics AB &middot; konceptutforskning (tung variant)</span>
+    <span><a href="laser-mesh.html" class="hover:text-copper">Bud-argumentet (litet chassi) &rarr;</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

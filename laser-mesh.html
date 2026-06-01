@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laser-mesh — ljus för att se och koppla samman, där radion inte går att lita på</title>
+  <meta name="description" content="Modulär markrobotik som förvandlar förnekad terräng till en koordinat-noggrann lägesbild — med ljus (LIDAR + optiskt mesh) i stället för sårbar radio. Subarktisk, GNSS-nekad, icke-beväpnad. Dyno Robotics, för FMV CMIP PCP." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          'swedish-blue': { DEFAULT: '#2c5aa0', 500: '#2c5aa0', 700: '#1a3a6a', 900: '#081a34' },
+          sage: { DEFAULT: '#8faa8b', 300: '#c9d5c9' },
+          copper: { DEFAULT: '#b87333' },
+          gold: { DEFAULT: '#c9a96e' },
+          silver: { DEFAULT: '#b8c5d1' },
+          ink: '#2A2724', 'ink-soft': '#4A453F', hardware: '#1C1A18',
+          snow: '#E8EAEB', cream: '#f8f6f0', bronze: '#be9460',
+          'bronze-dark': '#b38245', 'sage-dark': '#658861',
+        },
+        fontFamily: {
+          sans: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        },
+        letterSpacing: { tightish: '-0.01em', tightheading: '-0.02em' },
+      } },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-sage/30">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:bg-ink focus:text-cream focus:font-mono focus:text-xs">Hoppa till innehåll</a>
+
+<!-- HEADER -->
+<header class="sticky top-0 z-40 bg-cream/85 backdrop-blur border-b border-bronze/25">
+  <div class="max-w-6xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+    <a href="#top" class="flex items-baseline gap-3 group">
+      <span class="font-sans font-medium text-[15px] tracking-[0.18em] text-ink">DYNO ROBOTICS</span>
+      <span class="hidden sm:inline font-mono text-[11px] text-bronze-dark/80">/ laser-mesh &middot; verklighetsfångst under förnekande</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft">
+      <a href="#problem" class="hover:text-copper">Problem</a>
+      <a href="#ljus" class="hover:text-copper">Ljus-idén</a>
+      <a href="#sa-funkar" class="hover:text-copper">Så funkar det</a>
+      <a href="#cast" class="hover:text-copper">Robotarna</a>
+      <a href="#arlighet" class="hover:text-copper">Ärlig ingenjörskonst</a>
+      <a href="#kontext" class="hover:text-copper">Kontext</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section id="top" class="relative pt-14 lg:pt-20 pb-16 lg:pb-24">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-6 lg:pt-6 order-2 lg:order-1">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mb-6">
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper">För Försvarsmaktens markenheter</p>
+          <span class="font-mono text-[11px] text-bronze-dark/60">&middot;</span>
+          <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze">FMV CMIP PCP &middot; civil-militära synergier</p>
+        </div>
+        <h1 class="font-sans font-light text-[2.5rem] sm:text-[3rem] lg:text-[3.3rem] leading-[1.06] tracking-tightheading text-ink">
+          Ljus för att <span class="text-copper">se</span> och <span class="text-swedish-blue">koppla samman</span> — där radion inte går att lita på.
+        </h1>
+        <p class="mt-7 text-[1.075rem] lg:text-lg leading-relaxed text-ink-soft max-w-xl">
+          Laser-mesh förvandlar terräng som är för farlig eller otillgänglig för människor till en
+          <strong class="font-medium text-ink">koordinat-noggrann taktisk lägesbild</strong> — även när
+          GNSS och kommunikation är störda. Systemet använder ljus där radio är sårbar:
+          <strong class="font-medium text-ink">LIDAR ser</strong>, ett
+          <strong class="font-medium text-ink">optiskt mesh kopplar samman</strong>.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 font-mono text-[12px] text-ink-soft">
+          <span class="flex items-center gap-2"><span class="inline-block w-1.5 h-1.5 rounded-full bg-sage"></span> GNSS-nekad positionering</span>
+          <span class="flex items-center gap-2"><span class="inline-block w-1.5 h-1.5 rounded-full bg-sage"></span> Subarktiskt klassad</span>
+          <span class="flex items-center gap-2"><span class="inline-block w-1.5 h-1.5 rounded-full bg-sage"></span> Icke-beväpnad</span>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a href="#problem" class="inline-flex items-center gap-2 px-5 py-3 bg-ink text-cream font-mono text-[12px] uppercase tracking-[0.16em] hover:bg-hardware transition">Läs argumentet</a>
+          <a href="#cast" class="inline-flex items-center gap-2 px-5 py-3 border border-bronze/60 text-ink font-mono text-[12px] uppercase tracking-[0.16em] hover:border-copper hover:text-copper transition">Se robotarna</a>
+        </div>
+      </div>
+      <figure class="lg:col-span-6 order-1 lg:order-2">
+        <div class="border border-bronze/30 bg-snow/50">
+          <!-- IMG-1 (nano-banana, see nb-prompts-laser-mesh) -->
+          <img src="assets/images/lasermesh-hero-valley-dusk.png"
+               alt="Snötäckt boreal dal i skymning. En markrobot med sensormast står i förgrunden; bakåt löper en tät rad små utplacerade ljusfyrar förbundna i korta hopp med svaga riktade optiska strålar i ett mesh; en liten quad svävar lågt och lyser ner mot en fyr; svagt norrsken. Mattbrons- och stålytor, svenskt minimalistiskt, dokumentär ton — inte science fiction."
+               class="w-full h-auto block" loading="eager" />
+        </div>
+        <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80">
+          Laser-mesh i fält — ljus ser (LIDAR), ljus kopplar samman (optiskt mesh).
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem" class="py-16 lg:py-20 border-t border-bronze/20">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Problemet</p>
+      <h2 class="font-light text-[2rem] lg:text-[2.4rem] leading-tight tracking-tightheading max-w-3xl">För att få lägesbild ur farlig terräng tvingas människor framåt.</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-6 text-ink-soft leading-relaxed">
+        <p>Dagens UGV:er är enkel-uppgifts och svåra att fjärrstyra. De tappar funktion när GNSS och kommunikation degraderas — vilket är regel, inte undantag, i ett EW-kontesterat subarktiskt rum.</p>
+        <p>Lägesbild kostar exponering: någon måste fram för att se. Det är just den risken FMV vill <em>minska</em> — färre människor i den farliga terrängen, lägre belastning på operatören bakom.</p>
+        <p>Och länkbudgetarna är trånga. Allt kan inte sändas hem i realtid; särskilt inte full 3D. Systemet måste vara ärligt om vad som går över länken nu och vad som bärs hem sedan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LJUS-IDÉN -->
+  <section id="ljus" class="py-16 lg:py-20 bg-snow/40 border-t border-bronze/20">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7">
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Ljus-idén</p>
+        <h2 class="font-light text-[2rem] lg:text-[2.4rem] leading-tight tracking-tightheading">Två laserben, en idé: ljus där radio är sårbar.</h2>
+        <p class="mt-6 text-ink-soft leading-relaxed max-w-2xl">
+          GNSS är radio och störs. Taktisk radio störs. Laser-mesh lutar sig i stället mot <strong class="font-medium text-ink">ljus</strong>
+          för de två sakerna som måste fungera under förnekande:
+        </p>
+        <ul class="mt-6 space-y-4 text-ink-soft">
+          <li class="flex gap-3"><span class="font-mono text-copper text-sm mt-1">01</span><span><strong class="font-medium text-ink">Se — LIDAR.</strong> Laserskanning ger 3D-geometri i mörker och utan GPS, och georegistreras mot 3D-terrängunderlag för en koordinat-satt lägesbild.</span></li>
+          <li class="flex gap-3"><span class="font-mono text-copper text-sm mt-1">02</span><span><strong class="font-medium text-ink">Koppla samman — optiskt mesh.</strong> Riktade optiska länkar mellan utplacerade noder är svåra att avlyssna och störa, och behöver ingen GNSS.</span></li>
+        </ul>
+        <p class="mt-6 text-[0.95rem] leading-relaxed text-bronze-dark border-l-2 border-copper/40 pl-4 max-w-2xl">
+          <strong class="text-ink">Ärligt:</strong> ljus har sin egen akilleshäl — <strong class="text-ink">dimma och blötsnö</strong>.
+          Därför finns RF-reservvägar (sub-GHz, taktisk radio) och radiomätning mot kända noder för när ljuset inte når fram.
+          Ljus där radio är sårbar; radio och nodmätning där ljuset är det.
+        </p>
+      </div>
+      <figure class="lg:col-span-5">
+        <div class="border border-bronze/30 bg-cream">
+          <!-- IMG-2 (nano-banana) -->
+          <img src="assets/images/lasermesh-node-trail-snow.png"
+               alt="En markrobot släpper en liten robust ljusfyr i snön; bakom den en tät rad identiska fyrar som löper tillbaka mot trädgränsen, var och en med en svag riktad optisk stråle i korta hopp till nästa — ett spår av noder som både positionerar och relär. Dagsljus, lågt vintersol, dokumentär."
+               class="w-full h-auto block" loading="lazy" />
+        </div>
+        <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80">Scout lägger ut ett spår av noder — positioneringsreferens + relä, djupare in.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SÅ FUNKAR DET -->
+  <section id="sa-funkar" class="py-16 lg:py-20 border-t border-bronze/20">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Så funkar det</p>
+      <h2 class="font-light text-[2rem] lg:text-[2.4rem] leading-tight tracking-tightheading max-w-3xl">En markrobot tränger in, fångar, och bär hem — utan att exponera en människa.</h2>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="font-medium text-ink mb-2">Skiktad positionering</h3>
+          <p class="text-ink-soft leading-relaxed text-[0.95rem]">Radiomätning mot kända noder är den väderoberoende ryggraden; LIDAR-mot-terräng och en intermittent luftfix (Vantor Raptor, validerad i luften) förfinar den. <strong class="text-ink">Positionsfärskhet</strong> åldrar konfidensen sedan senaste referensfix — det är en rörlig enhets fix som åldras, inte den stillastående noden.</p>
+        </div>
+        <div>
+          <h3 class="font-medium text-ink mb-2">Två-hastighets fångst</h3>
+          <p class="text-ink-soft leading-relaxed text-[0.95rem]">Ett <strong class="text-ink">tunt, handlingsbart lager</strong> (detektioner, position+konfidens, händelser) går i realtid över meshen — det operatören behöver agera på nu. <strong class="text-ink">Full-upplöst fångst</strong> (punktmoln, tät 3D) lagras ombord och återförs vid uttåg. Fånga mycket, sänd lite — lägre upptäckbarhet.</p>
+        </div>
+        <div>
+          <h3 class="font-medium text-ink mb-2">Övervakad autonomi</h3>
+          <p class="text-ink-soft leading-relaxed text-[0.95rem]">Systemet <em>visar</em> oenighet mellan sensorer i stället för att dölja den, och vågar säga <strong class="text-ink">"går ej att intyga"</strong> hellre än att gissa under tidspress. Operatören kan godkänna med eftergranskning — lägre kognitiv belastning.</p>
+        </div>
+      </div>
+
+      <div class="mt-12 grid lg:grid-cols-2 gap-10 items-center">
+        <figure>
+          <div class="border border-bronze/30 bg-snow/50">
+            <!-- IMG-3 (nano-banana) -->
+            <img src="assets/images/lasermesh-sparrow-ondemand-fix.png"
+                 alt="En liten quad lyfter från en vikt startbädd på en markrobots rygg och stiger; den lyser/avbildar nedåt mot terrängen för en absolut positionsfix och relär ner till nodspåret. Skymning, snö, svagt norrsken. Robust fältutrustning, dokumentär ton."
+                 class="w-full h-auto block" loading="lazy" />
+          </div>
+          <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80">Sparrow: en kort luftfix på begäran — återanvändbar/förbruknings-tålig, återhämtas till en känd nod.</figcaption>
+        </figure>
+        <div class="space-y-4 text-ink-soft leading-relaxed">
+          <p>Den lilla luftfarkosten startas <strong class="text-ink">på begäran</strong> för att ge en absolut positionsfix där den behövs, och relär ner via markspåret. Värdet är den <em>sända</em> fixen — inte flygramen; återhämtning sker mot en känd nod och är frivillig.</p>
+          <p>Rollfördelningen är enkel och ärlig: <strong class="text-ink">framskjutna-och-återvändande enheter</strong> (Scout, Mule) fångar och bär hem; <strong class="text-ink">persistenta noder</strong> (spårets fyrar) håller den tunna live-länken mellan luftfixar.</p>
+          <p class="text-[0.95rem] text-bronze-dark border-l-2 border-copper/40 pl-4">Ingen del förlitar sig blint på en annan. När luften saknas håller nodspåret comms och baspositionering; när ljuset stryps tar RF-reserv och nodmätning vid.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAST -->
+  <section id="cast" class="py-16 lg:py-20 bg-snow/40 border-t border-bronze/20">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Robotarna</p>
+      <h2 class="font-light text-[2rem] lg:text-[2.4rem] leading-tight tracking-tightheading max-w-3xl">Moduler på ett gemensamt chassi — rollen är ersättningsenheten, inte plattformen.</h2>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <article class="border border-bronze/25 bg-cream">
+          <img src="assets/images/scout-v01-sensor-mast.png" alt="Scout — markrobot med sensormast (LIDAR, kameror)." class="w-full h-auto block" loading="lazy" />
+          <div class="p-4"><h3 class="font-medium text-ink">Scout <span class="font-mono text-[11px] text-copper">huvudperson</span></h3><p class="mt-1 text-[0.9rem] text-ink-soft">Fångar lägesbilden med LIDAR + kameror och lägger ut nodspåret.</p></div>
+        </article>
+
+        <article class="border border-bronze/25 bg-cream">
+          <img src="assets/images/lantern-v02-omnidirectional-beacon.png" alt="Lantern — fristående utplacerad nod / fyr." class="w-full h-auto block" loading="lazy" />
+          <div class="p-4"><h3 class="font-medium text-ink">Lantern <span class="font-mono text-[11px] text-swedish-blue">differentiator</span></h3><p class="mt-1 text-[0.9rem] text-ink-soft">Utplacerad nod: känd positionsreferens + optiskt relä-hopp. Spårets ryggrad.</p></div>
+        </article>
+
+        <article class="border border-bronze/25 bg-cream">
+          <img src="assets/images/mule-v02-cargo-deck.png" alt="Mule — markrobot med lastdäck." class="w-full h-auto block" loading="lazy" />
+          <div class="p-4"><h3 class="font-medium text-ink">Mule</h3><p class="mt-1 text-[0.9rem] text-ink-soft">Underhåll: bär last, fyller på noder, bär hem full-upplöst fångst.</p></div>
+        </article>
+
+        <article class="border border-bronze/25 bg-cream">
+          <img src="assets/images/sparrow-chassis-side-v03-drone-in-open-case.png" alt="Sparrow — chassi-startad liten quad i öppen startbädd." class="w-full h-auto block" loading="lazy" />
+          <div class="p-4"><h3 class="font-medium text-ink">Sparrow</h3><p class="mt-1 text-[0.9rem] text-ink-soft">Luftfix på begäran; absolut position relät till markspåret.</p></div>
+        </article>
+
+        <article class="border border-bronze/25 bg-cream">
+          <img src="assets/images/relay-v03-mast-extended.png" alt="Relay — markrobot med utfälld mast." class="w-full h-auto block" loading="lazy" />
+          <div class="p-4"><h3 class="font-medium text-ink">Relay</h3><p class="mt-1 text-[0.9rem] text-ink-soft">Håller den tunna live-länken hem från en hög punkt.</p></div>
+        </article>
+
+        <article class="border border-bronze/25 bg-cream">
+          <img src="assets/images/hand-v01-arm-extended.png" alt="Hand — markrobot med manipulatorarm (Fas-3-slot)." class="w-full h-auto block" loading="lazy" />
+          <div class="p-4"><h3 class="font-medium text-ink">Hand <span class="font-mono text-[11px] text-bronze-dark">Fas-3-slot</span></h3><p class="mt-1 text-[0.9rem] text-ink-soft">Manipulation (EOD, röjning) som egen framtida förmåga — ankarsläpp sker med enkel dispenser, inte arm.</p></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ÄRLIG INGENJÖRSKONST -->
+  <section id="arlighet" class="py-16 lg:py-20 border-t border-bronze/20">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Ärlig ingenjörskonst</p>
+      <h2 class="font-light text-[2rem] lg:text-[2.4rem] leading-tight tracking-tightheading max-w-3xl">Vi säger vad som är validerat, vad som är uppskattat, och var det brister.</h2>
+      <div class="mt-8 grid md:grid-cols-2 gap-x-10 gap-y-6 text-ink-soft leading-relaxed">
+        <p><strong class="text-ink">Minskar — inte eliminerar — risk framåt.</strong> Systemet är byggt för att väsentligt minska behovet av människor i farlig terräng, vilket är just det FMV efterfrågar. Vi lovar inte att en människa aldrig behövs.</p>
+        <p><strong class="text-ink">Korrelerade fel är verkliga.</strong> Dimma, kyla och EW slår ofta samtidigt i subarktis. Därför väljs reservvägar som inte delar samma utlösare, och systemets degraderade läge redovisas öppet.</p>
+        <p><strong class="text-ink">Leverantörs-prestanda är deklarerad.</strong> Vantors positioneringssiffror (<span class="font-mono text-[0.9em]">&lt;7&nbsp;m</span> luft, <span class="font-mono text-[0.9em]">&lt;3&nbsp;m</span> markkoordinat) anges som Vantor-deklarerade; mark- och subarktisk prestanda verifieras i Fas 2–3. Konsortiets egen integration är på TRL 3, validerad i simulering.</p>
+        <p><strong class="text-ink">Öppna gränsytor på riktiga standarder.</strong> Arkitekturen utformas i linje med NATO RAS-G IOP (STANREC 4818) och NGVA (STANAG 4754) — de publika standarder som det europeiska iMUGS2-programmet bygger på, där Dyno är partner.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTEXT -->
+  <section id="kontext" class="py-16 lg:py-20 bg-snow/40 border-t border-bronze/20">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-7">
+        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-3">Kontext</p>
+        <h2 class="font-light text-[2rem] lg:text-[2.4rem] leading-tight tracking-tightheading">Svenskt, suveränt, kostnadseffektivt.</h2>
+        <div class="mt-6 space-y-4 text-ink-soft leading-relaxed max-w-2xl">
+          <p>Byggt på kommoditetshårdvara (ArduPilot/PX4, Jetson-klass) och publik mjukvara — låg per-enhet-kostnad och en delad fångst-och-georegistrerings-kärna som också tjänar civila uppdrag (gruva, skog, infrastruktur i Norrland).</p>
+          <p>Det svenska <strong class="text-ink">nationella 3D-höjdunderlaget</strong> (Lantmäteriet, täcker norra Sverige, totalförsvarssekretess) är ett suveränt alternativ/komplement till kommersiellt 3D-underlag i norr.</p>
+          <p class="font-mono text-[12px] text-bronze-dark/90">Konsortium: Dyno Robotics AB (primär sökande) + Vantor (mjukvarupartner). Icke-beväpnat: spaning, kommunikation, logistikstöd.</p>
+        </div>
+      </div>
+      <div class="lg:col-span-5 flex items-end">
+        <div class="font-mono text-[11px] text-bronze-dark/70 leading-relaxed border-t border-bronze/30 pt-4 w-full">
+          <p>Laser-mesh &middot; verklighetsfångst under förnekande</p>
+          <p class="mt-1">Dyno Robotics AB &middot; Linköping &middot; Skellefteå</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-bronze/25 py-8">
+  <div class="max-w-6xl mx-auto px-6 lg:px-10 flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] text-bronze-dark/70">
+    <span>© Dyno Robotics AB</span>
+    <span>Icke-beväpnat &middot; FMV CMIP PCP &middot; civil-militära synergier</span>
+  </div>
+</footer>
+
+</body>
+</html>
