@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Laser-mesh — verklighetsfångst under förnekande (svarsbilaga v0.4.9)</title>
+  <title>Klarsyn — verklighetsfångst under förnekande (svarsbilaga v0.4.9)</title>
   <meta name="description" content="Mjukvaru- och systemintegrations-koncept: en utspridd markrobot-mesh som hämtar en koordinat-noggrann, tillitsverifierad lägesbild ur GNSS/komms-nekad subarktisk terräng. Demonstrerad kärna Scout + Sparrow + Lantern; köpt kommersiell värd; byggt på Vantors plattform. Dyno Robotics, FMV CMIP PCP." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,6 +35,17 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="bg-cream text-ink font-sans antialiased selection:bg-sage/30">
+  <!-- KLARSYN-NOTIS: oberoende av Vantor -->
+  <aside aria-label="Om Vantor och den här webbplatsen" class="bg-ink text-cream">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 py-4 text-[15px] leading-relaxed">
+      <p><strong class="font-medium">Inte formellt godkänd av Vantor.</strong>
+      Samuel Lindgren, delägare i Dyno Robotics och en av personerna bakom konceptet, arbetar som konsult hos Vantor.
+      Den här versionen av webbplatsen är inte formellt godkänd av Vantor. Det som sägs om Vantor och dess produkter
+      beskriver ett tänkt samarbete, inte ett ingånget avtal eller ett åtagande från Vantor.</p>
+      <p class="mt-1 text-[13px]">Klarsyn hette tidigare Laser-mesh. Innehållet är från våren 2026.</p>
+    </div>
+  </aside>
+
 
 <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:bg-ink focus:text-cream focus:font-mono focus:text-xs">Hoppa till innehåll</a>
 
@@ -42,7 +53,7 @@
   <div class="max-w-6xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
     <a href="#top" class="flex items-baseline gap-3 group">
       <span class="font-sans font-medium text-[15px] tracking-[0.18em] text-ink">DYNO ROBOTICS</span>
-      <span class="hidden sm:inline font-mono text-[11px] text-bronze-dark/80">/ laser-mesh &middot; verklighetsfångst under förnekande</span>
+      <span class="hidden sm:inline font-mono text-[11px] text-bronze-dark/80">/ Klarsyn &middot; verklighetsfångst under förnekande</span>
     </a>
     <nav class="hidden md:flex items-center gap-6 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-soft">
       <a href="#problems" class="hover:text-copper">Problem</a>
@@ -98,7 +109,7 @@
           <img src="assets/images/lasermesh-hero-valley-dusk.png" alt="Snötäckt boreal dal i skymning. En markrobot med sensormast i förgrunden; bakåt löper en tät rad små utplacerade ljusfyrar förbundna i korta hopp med svaga riktade optiska strålar; en liten quad svävar lågt och lyser ner mot en fyr; svagt norrsken. Mattbrons- och stålytor, dokumentär ton — konceptillustration, inte fotografi." class="w-full h-auto block" loading="eager" />
         </div>
         <figcaption class="mt-3 font-mono text-[11px] text-bronze-dark/80 flex flex-wrap gap-x-4 gap-y-1">
-          <span>Laser-mesh i fält · konceptillustration</span>
+          <span>Klarsyn i fält · konceptillustration</span>
           <span>Ljus ser (LIDAR), ljus kopplar (optiskt mesh, korta hopp)</span>
         </figcaption>
       </figure>
@@ -154,7 +165,7 @@
               <p class="text-ink-soft leading-relaxed">Patruller skickas in på fot för att se. Förlorad förmåga ersätts en-för-en. Dyr utrustning förs djupt in.</p>
             </div>
             <div>
-              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-sage-dark mb-2">Med laser-mesh</p>
+              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-sage-dark mb-2">Med Klarsyn</p>
               <p class="text-ink-soft leading-relaxed">Ingen människa in i den nekade zonen för att fånga bilden: Scout går in, Sparrow ger luftfixen, billiga Lantern-noder läggs ut. Förlust sker per billig, namngiven nod — inte per människa, inte per dyr plattform.</p>
             </div>
           </div>
@@ -179,7 +190,7 @@
               <p class="text-ink-soft leading-relaxed">Skärmar översvämmas av rå-data. Sensor-oenighet jämkas tyst eller begravs. Man får veta att en länk fallerat först när den redan dött.</p>
             </div>
             <div>
-              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-sage-dark mb-2">Med laser-mesh</p>
+              <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-sage-dark mb-2">Med Klarsyn</p>
               <p class="text-ink-soft leading-relaxed">Ett tunt, handlingsbart lager (detektioner, position+konfidens) i realtid — inte en rå-dataflod. <span class="font-mono text-[0.92em] text-ink">disagreement-surface</span> visar bara där meshet är oenigt; <span class="font-mono text-[0.92em] text-ink">positionsfärskhet</span> åldrar konfidensen ärligt; inget läses som grönt per default.</p>
             </div>
           </div>
@@ -364,7 +375,7 @@
         <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-copper mb-5">Från rymden till marken</p>
         <h2 class="font-sans font-light text-[2rem] lg:text-[2.25rem] leading-tight tracking-tightheading text-ink">Byggt på Vantors plattform för rumslig intelligens.</h2>
         <p class="mt-5 text-ink-soft leading-relaxed">
-          Vantor sätter redan varje pixel på sin plats från rymden till luften. Laser-mesh utökar samma
+          Vantor sätter redan varje pixel på sin plats från rymden till luften. Klarsyn utökar samma
           koordinatsystem till marken: chassi-pose, Scout-LIDAR, Sparrow-flygrutor och Lantern-ankare
           förankras i samma Vivid Terrain-grund. Samma rumsliga sanningskälla över hela stacken.
         </p>
@@ -532,7 +543,7 @@
       <p class="mt-1 normal-case tracking-normal text-[12px]"><a href="https://dynorobotics.se/" class="hover:text-copper">dynorobotics.se</a></p>
     </div>
     <div>
-      <p>laser-mesh &middot; svarsbilaga v0.4.9</p>
+      <p>Klarsyn &middot; svarsbilaga v0.4.9</p>
       <p class="mt-1">Demonstrerad kärna + namngivna tillväxtvägar</p>
     </div>
     <div>
